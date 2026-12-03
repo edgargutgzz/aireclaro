@@ -19,7 +19,8 @@ async function fetchPurpleAirSensors() {
     .neq("sensor_id", 267403) // Montenova International School
     .neq("sensor_id", 208785) // Colegio Cambridge Campus Anáhuac (stuck at 274, 2026-11-19)
     .neq("sensor_id", 288306) // TEC-AMM-RC-001, Cadereyta (stuck at 199, 2026-11-19)
-    .neq("sensor_id", 292905); // TEC-AMM-RC-006, Juárez (stuck at 165.5, A 55 vs B 276, 2026-12-01)
+    .neq("sensor_id", 292905) // TEC-AMM-RC-006, Juárez (stuck at 165.5, A 55 vs B 276, 2026-12-01)
+    .neq("sensor_id", 221219); // IMPLAN-Sustentabilidad, Saltillo (stuck at 227.4, A 272 vs B 183, 2026-12-02)
   // purpleair_sensores is a history of every sensor ever registered: when a
   // device moves or is renamed, a new row is added with the same sensor_id and
   // the old row is set to estatus "historico" (kept, never shown, never touched
