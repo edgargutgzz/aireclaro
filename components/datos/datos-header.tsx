@@ -21,8 +21,8 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
     <>
       {/* Temporary notice for the Nov 12 2026 SIMA -> SINAICA gap. Remove
           once November is reloaded with ?month=2026-11. */}
-      <div className="flex gap-2.5 mb-3 rounded-2xl border border-stone-200 bg-stone-50 px-5 py-3 text-sm leading-relaxed text-neutral-600">
-        <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-neutral-500" aria-hidden />
+      <div className="mb-3 flex gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm leading-relaxed text-neutral-700">
+        <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-amber-600" aria-hidden />
         <p>
           Desde el 12 de noviembre, SINAICA no ha publicado los datos de las estaciones de SIMA. Las
           estaciones siguen midiendo (puedes verlas en el{" "}
