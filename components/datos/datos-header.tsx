@@ -22,7 +22,7 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
       {/* Temporary notice for the Nov 12 2026 SIMA -> SINAICA gap. Remove
           once November is reloaded with ?month=2026-11. */}
       <div className="mb-3 flex gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm leading-relaxed text-neutral-700">
-        <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-amber-600" aria-hidden />
+        <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-neutral-500" aria-hidden />
         <p>
           Los datos de esta sección vienen de{" "}
           <a
