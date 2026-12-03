@@ -24,7 +24,16 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
       <div className="mb-3 flex gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm leading-relaxed text-neutral-700">
         <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-amber-600" aria-hidden />
         <p>
-          Desde el 12 de noviembre, SINAICA no ha publicado los datos de las estaciones de SIMA. Las
+          Los datos de esta sección vienen de{" "}
+          <a
+            href="https://sinaica.inecc.gob.mx"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-neutral-800 underline underline-offset-4 hover:text-neutral-950"
+          >
+            SINAICA
+          </a>
+          , que desde el 12 de noviembre no ha publicado los datos de las estaciones de SIMA. Las
           estaciones siguen midiendo (puedes verlas en el{" "}
           <Link
             href="/calidad-del-aire"
