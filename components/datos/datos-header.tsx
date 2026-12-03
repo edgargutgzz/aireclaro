@@ -19,6 +19,22 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
 
   return (
     <header className="mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+      {/* Temporary notice for the Nov 12 2026 SIMA -> SINAICA gap. Remove
+          once November is reloaded with ?month=2026-11. */}
+      <div className="flex gap-2.5 border-b border-stone-100 bg-stone-50 px-5 py-3 text-sm leading-relaxed text-neutral-600">
+        <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-neutral-500" aria-hidden />
+        <p>
+          Desde el 12 de noviembre, SINAICA no ha publicado los datos de las estaciones de SIMA. Las
+          estaciones siguen midiendo (puedes verlas en el{" "}
+          <Link
+            href="/calidad-del-aire"
+            className="font-medium text-neutral-800 underline underline-offset-4 hover:text-neutral-950"
+          >
+            mapa en tiempo real
+          </Link>
+          ); actualizaremos noviembre y diciembre en cuanto estén disponibles.
+        </p>
+      </div>
       {/* Title on the left, the two facts as label-over-value stats on the
           right (from lg; stacked under the title before). */}
       <div className="flex flex-col gap-3 px-5 pb-4 pt-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
@@ -46,22 +62,6 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
             </div>
           ))}
         </dl>
-      </div>
-      {/* Temporary notice for the Nov 12 2026 SIMA -> SINAICA gap. Remove
-          once November is reloaded with ?month=2026-11. */}
-      <div className="flex gap-2.5 border-t border-stone-100 bg-stone-50 px-5 py-3 text-sm leading-relaxed text-neutral-600">
-        <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-neutral-500" aria-hidden />
-        <p>
-          Desde el 12 de noviembre, SINAICA no ha publicado los datos de las estaciones de SIMA. Las
-          estaciones siguen midiendo (puedes verlas en el{" "}
-          <Link
-            href="/calidad-del-aire"
-            className="font-medium text-neutral-800 underline underline-offset-4 hover:text-neutral-950"
-          >
-            mapa en tiempo real
-          </Link>
-          ); actualizaremos noviembre y diciembre en cuanto estén disponibles.
-        </p>
       </div>
       {/* The "about the data" tabs, below a hairline at the card's foot. */}
       <nav
