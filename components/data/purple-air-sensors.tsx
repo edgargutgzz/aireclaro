@@ -7,12 +7,9 @@ async function fetchPurpleAirSensors() {
     .from("purpleair_sensores")
     .select()
     .eq("estatus", "activo")
-    .neq("sensor_id", 132661)
     .neq("sensor_id", 146946)
     .neq("sensor_id", 56441)
-    .neq("sensor_id", 39361)
     .neq("sensor_id", 34499) // San Patricio #106
-    .neq("sensor_id", 46841)
 
     .neq("sensor_id", 121825) // Grupo Reforma Sierra Madre
     .neq("sensor_id", 286186) // García Online
