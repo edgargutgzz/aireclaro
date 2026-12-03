@@ -32,8 +32,7 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
             className="font-medium text-neutral-800 underline underline-offset-4 hover:text-neutral-950"
           >
             SINAICA
-          </a>
-{" "}
+          </a>{" "}
           no ha publicado los datos de las estaciones de SIMA. Las
           estaciones siguen midiendo (puedes verlas en el{" "}
           <Link
