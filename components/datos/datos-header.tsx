@@ -18,10 +18,10 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
   const tab = GENERAL_TABS.find((t) => t.id === abierta);
 
   return (
-    <header className="mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+    <>
       {/* Temporary notice for the Nov 12 2026 SIMA -> SINAICA gap. Remove
           once November is reloaded with ?month=2026-11. */}
-      <div className="flex gap-2.5 border-b border-stone-100 bg-stone-50 px-5 py-3 text-sm leading-relaxed text-neutral-600">
+      <div className="flex gap-2.5 mb-3 rounded-2xl border border-stone-200 bg-stone-50 px-5 py-3 text-sm leading-relaxed text-neutral-600">
         <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-neutral-500" aria-hidden />
         <p>
           Desde el 12 de noviembre, SINAICA no ha publicado los datos de las estaciones de SIMA. Las
@@ -35,6 +35,7 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
           ); actualizaremos noviembre y diciembre en cuanto estén disponibles.
         </p>
       </div>
+    <header className="mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-white">
       {/* Title on the left, the two facts as label-over-value stats on the
           right (from lg; stacked under the title before). */}
       <div className="flex flex-col gap-3 px-5 pb-4 pt-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
@@ -97,5 +98,6 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
         </div>
       )}
     </header>
+    </>
   );
 }
