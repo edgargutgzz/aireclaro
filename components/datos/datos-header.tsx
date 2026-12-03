@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import Link from "next/link";
 import { Info } from "lucide-react";
 import { GENERAL_TABS } from "@/components/datos/datos-general-info";
 
@@ -33,15 +32,7 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
           >
             SINAICA
           </a>{" "}
-          no ha publicado los datos de las estaciones de SIMA. Las
-          estaciones siguen midiendo (puedes verlas en el{" "}
-          <Link
-            href="/calidad-del-aire"
-            className="font-medium text-neutral-800 underline underline-offset-4 hover:text-neutral-950"
-          >
-            mapa en tiempo real
-          </Link>
-          ); actualizaremos noviembre y diciembre en cuanto estén disponibles.
+          no ha publicado los datos de las estaciones de SIMA. Actualizaremos noviembre y diciembre en cuanto estén disponibles.
         </p>
       </div>
     <header className="mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-white">
