@@ -7,6 +7,7 @@ import { MONTHS_ES_FULL, summarizeYear, type MonthData, type Pollutant } from "@
 import {
   COLOR_INSALUBRE,
   COLOR_INSALUBRE_FILL_OPACITY,
+  COLOR_INSUFICIENTE,
   COLOR_SALUDABLE,
   COLOR_SALUDABLE_FILL_OPACITY,
   COLOR_YEAR_CURRENT,
@@ -130,6 +131,9 @@ interface MonthBar {
   mesLabel: string;
   insalubres: number;
   saludables: number;
+  // Calendar days with too little data to judge, so the stack always adds
+  // up to the month's real length (the calendar drill-down's gray days).
+  sinDatos: number;
   diasTotales: number;
 }
 
@@ -167,7 +171,7 @@ const BAR_WIDTH_MIN = 8;
 const BAR_RADIUS = 4;
 const STACK_GAP = 2;
 const TOOLTIP_WIDTH = 176; // px, matches the tooltip card's own min-w-[11rem]
-const TOOLTIP_HEIGHT = 155; // px, generous estimate of the card's rendered height
+const TOOLTIP_HEIGHT = 180; // px, generous estimate of the card's rendered height (incl. the sin datos line)
 
 function MonthTooltipCard({
   month,
@@ -232,6 +236,12 @@ function MonthTooltipCard({
       <div className="border-t border-stone-100 pt-2 text-xs text-neutral-500">
         {pct}% de días insalubres
       </div>
+      {month.sinDatos > 0 && (
+        <div className="flex items-center gap-1.5 text-xs text-neutral-500">
+          <span className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: COLOR_INSUFICIENTE }} />
+          {month.sinDatos} {month.sinDatos === 1 ? "día" : "días"} sin datos
+        </div>
+      )}
       {month.diasTotales > 0 && (
         <div className="flex items-center gap-0.5 border-t border-stone-100 pt-2 text-xs font-medium text-neutral-500">
           Ver detalle por día
@@ -278,7 +288,7 @@ function StackedBarsChart({
   const plotHeight = chartHeight - PAD_TOP - PAD_BOTTOM;
   const plotRight = totalWidth - PAD_RIGHT;
 
-  const rawMax = Math.max(1, ...months.map((m) => m.diasTotales));
+  const rawMax = Math.max(1, ...months.map((m) => m.diasTotales + m.sinDatos));
   // This chart's domain is always "days in a month" (max 31) -- a fixed 35
   // gives clean headroom above the tallest possible bar, stepped by 5 so 35
   // itself lands as a labeled gridline instead of being an invisible
@@ -341,46 +351,36 @@ function StackedBarsChart({
           const x = bandX(i) + (monthColWidth - barWidth) / 2;
           const isHovered = hoveredIdx === i;
 
-          const totalH = valueToHeight(m.insalubres + m.saludables);
-          const saludablesH =
-            m.saludables > 0 ? valueToHeight(m.saludables) : 0;
-          const gap = m.insalubres > 0 && m.saludables > 0 ? STACK_GAP : 0;
-          const insalubresH = Math.max(0, totalH - saludablesH - gap);
-
-          // Square everywhere a segment meets the baseline or its neighbor;
-          // rounded only at the true outer tip of the whole stack.
-          const insalubresIsTip = m.saludables === 0 && m.insalubres > 0;
+          // Stacked from the baseline: sobre la norma, dentro de la norma,
+          // then sin datos on top. Square where segments meet, rounded only
+          // at the true tip of the whole stack, STACK_GAP between segments.
+          const segments = [
+            { key: "insalubres", value: m.insalubres, fill: COLOR_INSALUBRE, opacity: COLOR_INSALUBRE_FILL_OPACITY },
+            { key: "saludables", value: m.saludables, fill: COLOR_SALUDABLE, opacity: COLOR_SALUDABLE_FILL_OPACITY },
+            { key: "sinDatos", value: m.sinDatos, fill: COLOR_INSUFICIENTE, opacity: 1 },
+          ].filter((sg) => sg.value > 0);
+          let cursor = 0;
+          const paths = segments.map((sg, si) => {
+            const isTip = si === segments.length - 1;
+            const bottom = cursor;
+            cursor += sg.value;
+            const y0 = baseline - valueToHeight(bottom) - (si > 0 ? STACK_GAP / 2 : 0);
+            const y1 = baseline - valueToHeight(cursor) + (isTip ? 0 : STACK_GAP / 2);
+            const h = Math.max(0, y0 - y1);
+            return (
+              <path
+                key={sg.key}
+                d={roundedRectPath(x, y1, barWidth, h, isTip ? { tl: BAR_RADIUS, tr: BAR_RADIUS } : {})}
+                fill={sg.fill}
+                fillOpacity={sg.key === "sinDatos" ? 1 : isHovered ? 0.85 : sg.opacity}
+                style={{ transition: "fill-opacity 120ms ease" }}
+              />
+            );
+          });
 
           return (
             <g key={m.mesNumero}>
-              {insalubresH > 0 && (
-                <path
-                  d={roundedRectPath(
-                    x,
-                    baseline - insalubresH,
-                    barWidth,
-                    insalubresH,
-                    insalubresIsTip ? { tl: BAR_RADIUS, tr: BAR_RADIUS } : {},
-                  )}
-                  fill={COLOR_INSALUBRE}
-                  fillOpacity={isHovered ? 0.85 : COLOR_INSALUBRE_FILL_OPACITY}
-                  style={{ transition: "fill-opacity 120ms ease" }}
-                />
-              )}
-              {saludablesH > 0 && (
-                <path
-                  d={roundedRectPath(
-                    x,
-                    baseline - totalH,
-                    barWidth,
-                    saludablesH,
-                    { tl: BAR_RADIUS, tr: BAR_RADIUS },
-                  )}
-                  fill={COLOR_SALUDABLE}
-                  fillOpacity={isHovered ? 0.85 : COLOR_SALUDABLE_FILL_OPACITY}
-                  style={{ transition: "fill-opacity 120ms ease" }}
-                />
-              )}
+              {paths}
               <text
                 x={bandX(i) + monthColWidth / 2}
                 y={chartHeight - PAD_BOTTOM + 16}
@@ -405,7 +405,7 @@ function StackedBarsChart({
                 fill="transparent"
                 tabIndex={0}
                 role={m.diasTotales > 0 ? "button" : undefined}
-                aria-label={`${MONTHS_ES_FULL[m.mesNumero - 1]} ${m.ano}: ${m.insalubres} días insalubres, ${m.saludables} días saludables${m.diasTotales > 0 ? ". Ver detalle por día" : ""}`}
+                aria-label={`${MONTHS_ES_FULL[m.mesNumero - 1]} ${m.ano}: ${m.insalubres} días insalubres, ${m.saludables} días saludables${m.sinDatos > 0 ? `, ${m.sinDatos} días sin datos` : ""}${m.diasTotales > 0 ? ". Ver detalle por día" : ""}`}
                 style={{
                   cursor: m.diasTotales > 0 ? "pointer" : "default",
                   outline: "none",
@@ -435,6 +435,7 @@ function StackedBarsChart({
           <li key={m.mesNumero}>
             {MONTHS_ES_FULL[m.mesNumero - 1]} {m.ano}: {m.insalubres} días
             insalubres, {m.saludables} días saludables
+            {m.sinDatos > 0 && `, ${m.sinDatos} días sin datos`}
           </li>
         ))}
       </ul>
@@ -446,7 +447,7 @@ function StackedBarsChart({
           chartHeight={chartHeight}
           barCenterX={bandX(hoveredIdx) + monthColWidth / 2}
           barTopY={
-            baseline - valueToHeight(hovered.insalubres + hovered.saludables)
+            baseline - valueToHeight(hovered.insalubres + hovered.saludables + hovered.sinDatos)
           }
           barWidth={barWidth}
         />
@@ -809,6 +810,7 @@ export default function DiasInsalubresChart({
         mesLabel: MONTH_SHORT[i],
         insalubres: row?.diasInsalubres ?? 0,
         saludables: row ? row.diasTotales - row.diasInsalubres : 0,
+        sinDatos: Math.max(0, new Date(Date.UTC(year ?? 0, mesNumero, 0)).getUTCDate() - (row?.diasTotales ?? 0)),
         diasTotales: row?.diasTotales ?? 0,
       };
     });
@@ -1044,16 +1046,13 @@ export default function DiasInsalubresChart({
               />
               {LEGEND.saludables.label}
             </span>
-            {/* Only the calendar drill-down can show an actual "no data"
-                day -- the bar chart above already drops trailing empty
-                months rather than rendering them, so this swatch would be
-                dead weight in that view. */}
-            {drilledMonth && (
-              <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-[2px] bg-[#dedcda]" />
-                Sin datos
-              </span>
-            )}
+            {/* Both views show gray days: the bars stack them on top so
+                every month adds up to its real length, the calendar marks
+                them day by day. */}
+            <span className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: COLOR_INSUFICIENTE }} />
+              Sin datos
+            </span>
           </div>
         </div>
         )}
