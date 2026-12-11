@@ -102,9 +102,9 @@ function infoTab(pollutant: Pollutant): InfoTab {
     icon: BookOpen,
     body: (
       <>
-        Es el promedio de todos los días con datos del año, y solo se calcula
-        para años completos. Se muestra si al menos 3 de los 4 trimestres
-        tienen datos en el 75% de sus días.
+        Promedio de todos los días con datos del año completo. Una estación
+        aparece si tiene datos suficientes en al menos 3 de sus 4 trimestres
+        (75% de los días en cada uno).
       </>
     ),
   };
