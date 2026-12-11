@@ -67,10 +67,6 @@ const GRUPOS: { titulo: string; bloques: { titulo: string; texto: React.ReactNod
           </>
         ),
       },
-      {
-        titulo: "Limitaciones",
-        texto: <>Los días sin datos no se estiman ni se rellenan. Las mediciones se publican tal como llegan de SINAICA.</>,
-      },
     ],
   },
   {
