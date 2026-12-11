@@ -109,13 +109,13 @@ function infoTab(pollutant: Pollutant, compare: boolean, year: number | null): I
     body: compare ? (
       <>
         Cada línea muestra los días sobre la norma de salud de un año, mes por
-        mes. Para comparar los años con la misma medida, todos se cuentan con
+        mes. Para comparar los años con la misma medida, todos se contabilizan con
         el límite diario vigente de {desde} µg/m³. Por eso los totales pueden
         ser distintos a los de la vista por año.
       </>
     ) : (
       <>
-        Un día está sobre la norma de salud si el promedio de 24 horas de al
+        Un día se contabiliza sobre la norma de salud si el promedio de 24 horas de al
         menos una estación supera el límite de {label}
         {year !== null && <> en {year}</>}: {inicio} µg/m³
         {fin !== inicio && <> ({fin} µg/m³ desde el 27 de diciembre)</>}.

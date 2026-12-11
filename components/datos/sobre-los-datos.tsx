@@ -67,8 +67,9 @@ const GRUPOS: { titulo: string; bloques: { titulo: string; texto: React.ReactNod
         titulo: "Día con datos",
         texto: (
           <>
-            Una hora cuenta si SINAICA la marca como válida y su valor no es negativo. Una estación tiene datos un
-            día si registró al menos 18 de las 24 horas (75%). Esta regla aplica a las tres gráficas.
+            Una hora se contabiliza si SINAICA la marca como válida y su valor no es negativo. Un día se contabiliza
+            con datos si la estación registró al menos 18 de las 24 horas (75%). Esta regla aplica a las tres
+            gráficas.
           </>
         ),
       },
@@ -85,9 +86,10 @@ const GRUPOS: { titulo: string; bloques: { titulo: string; texto: React.ReactNod
         titulo: "Días sobre la norma",
         texto: (
           <>
-            Un día está sobre la norma si el promedio diario de al menos una estación supera el límite de 24 horas
-            vigente ese día. Igual al límite cuenta como dentro. Un día sin ninguna estación con datos se cuenta como
-            sin datos. La vista Comparar usa el límite actual en todos los años.
+            Un día se contabiliza sobre la norma si el promedio diario de al menos una estación supera el límite de
+            24 horas vigente ese día. Un promedio igual al límite se contabiliza dentro de la norma. Un día sin
+            ninguna estación con datos se contabiliza como sin datos. La vista Comparar usa el límite actual en todos
+            los años.
           </>
         ),
       },
