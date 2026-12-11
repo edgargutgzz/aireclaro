@@ -137,10 +137,10 @@ export function infoTab(pollutant: Pollutant): InfoTab {
     icon: BookOpen,
     body: (
       <>
-        Un día se contabiliza como &ldquo;Con datos&rdquo; cuando alguna
-        estación de monitoreo registró al menos el 75% de las horas del día
-        con una medición válida de {POLLUTANT_LABEL[pollutant]}; de lo
-        contrario, se contabiliza como &ldquo;Datos insuficientes&rdquo;.
+        Un día se marca &ldquo;Con datos&rdquo; cuando la estación registró
+        al menos 18 de las 24 horas (75%) con una medición válida de{" "}
+        {POLLUTANT_LABEL[pollutant]}. Si no, se marca &ldquo;Datos
+        insuficientes&rdquo;.
       </>
     ),
   };

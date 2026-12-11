@@ -102,10 +102,10 @@ function infoTab(pollutant: Pollutant): InfoTab {
     icon: BookOpen,
     body: (
       <>
-        La estación se considera con datos suficientes para presentar su
-        promedio anual si al menos tres de los cuatro trimestres son
-        válidos; un trimestre es válido cuando la estación reportó
-        mediciones en al menos el 75% de sus días.
+        Es el promedio de todos los días con datos del año, y solo se calcula
+        para años completos. Se muestra si al menos 3 de los 4 trimestres
+        tienen datos en el 75% de sus días. Las líneas marcan el límite anual
+        de la norma y la guía de la OMS.
       </>
     ),
   };

@@ -110,16 +110,17 @@ function infoTab(pollutant: Pollutant, compare: boolean, year: number | null): I
       <>
         Cada línea muestra los días sobre la norma de salud de un año, mes por
         mes. Para comparar los años con la misma medida, todos se cuentan con
-        el límite diario vigente de {desde} µg/m³.
+        el límite diario vigente de {desde} µg/m³. Por eso los totales pueden
+        ser distintos a los de la vista por año.
       </>
     ) : (
       <>
-        Un día se considera sobre la norma de salud si alguna estación de monitoreo
-        supera el límite diario de {label}
+        Un día está sobre la norma de salud si el promedio de 24 horas de al
+        menos una estación supera el límite de {label}
         {year !== null && <> en {year}</>}: {inicio} µg/m³
-        {fin !== inicio && <> ({fin} µg/m³ a partir del 27 de diciembre)</>}.
-        Un día se contabiliza solo si alguna estación reportó mediciones
-        suficientes.
+        {fin !== inicio && <> ({fin} µg/m³ desde el 27 de diciembre)</>}.
+        Solo cuentan los días en que alguna estación registró al menos 18 de
+        24 horas.
       </>
     ),
   };
