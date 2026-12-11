@@ -15,8 +15,7 @@ export const GENERAL_TABS: InfoTab[] = [
     icon: ShieldCheck,
     body: (
       <>
-        Los datos de calidad del aire provienen de las estaciones de monitoreo
-        del{" "}
+        Los datos provienen de las estaciones de monitoreo del{" "}
         <a
           href="http://aire.nl.gob.mx"
           target="_blank"
@@ -25,7 +24,16 @@ export const GENERAL_TABS: InfoTab[] = [
         >
           Sistema Integral de Monitoreo Ambiental (SIMA)
         </a>{" "}
-        de Nuevo León.
+        de Nuevo León, obtenidos del{" "}
+        <a
+          href="https://sinaica.inecc.gob.mx"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-neutral-700 underline underline-offset-2 hover:text-neutral-900"
+        >
+          Sistema Nacional de Información de la Calidad del Aire (SINAICA)
+        </a>
+        .
       </>
     ),
   },
