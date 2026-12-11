@@ -79,24 +79,33 @@ const DICCIONARIO: InfoTab = {
           </tbody>
         </table>
       </div>
-      <div className="mt-4 space-y-2 border-t border-stone-200 pt-4">
-        <p>
-          <span className="font-semibold text-neutral-800">Fuente:</span> estaciones del SIMA, obtenidas del{" "}
-          <a href="https://sinaica.inecc.gob.mx" target="_blank" rel="noopener noreferrer" className={LINK}>
-            Sistema Nacional de Información de la Calidad del Aire (SINAICA)
-          </a>
-          .
-        </p>
-        <p>
-          <span className="font-semibold text-neutral-800">Licencia:</span> esta compilación se publica bajo{" "}
-          <a href={DATA_LICENSE.deedUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-            {DATA_LICENSE.name}
-          </a>
-          . Las mediciones son de SINAICA (INECC); al usarlas, cita a SINAICA como fuente original.
-        </p>
-        <p>
-          <span className="font-semibold text-neutral-800">Cómo citar:</span> {DATA_CITATION}
-        </p>
+      {/* Fuente, Licencia and Cómo citar: each with a heading in the same
+          format as the panel's "Diccionario de datos" title. */}
+      <div className="mt-5 space-y-4 border-t border-stone-200 pt-5">
+        <div>
+          <h4 className="font-semibold text-neutral-800">Fuente</h4>
+          <p className="mt-0.5">
+            Estaciones del SIMA, obtenidas del{" "}
+            <a href="https://sinaica.inecc.gob.mx" target="_blank" rel="noopener noreferrer" className={LINK}>
+              Sistema Nacional de Información de la Calidad del Aire (SINAICA)
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h4 className="font-semibold text-neutral-800">Licencia</h4>
+          <p className="mt-0.5">
+            Esta compilación se publica bajo{" "}
+            <a href={DATA_LICENSE.deedUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+              {DATA_LICENSE.name}
+            </a>
+            . Las mediciones son de SINAICA (INECC); al usarlas, cita a SINAICA como fuente original.
+          </p>
+        </div>
+        <div>
+          <h4 className="font-semibold text-neutral-800">Cómo citar</h4>
+          <p className="mt-0.5">{DATA_CITATION}</p>
+        </div>
       </div>
     </div>
   ),
