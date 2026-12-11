@@ -3,7 +3,7 @@
 import { ArrowRight, Info } from "lucide-react";
 
 // The dashboard's top panel: title and the data's period/cadence, then a strip
-// along its foot (a one-line summary + link) down to the "Sobre los datos" card at the end of the
+// along its foot with a link down to the "Sobre los datos" card at the end of the
 // page (components/datos/sobre-los-datos.tsx), which replaced the four
 // "about the data" tabs on 2026-12-11.
 export default function DatosHeader({ periodo }: { periodo: { corto: string; largo: string } | null }) {
@@ -56,10 +56,9 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
           ))}
         </dl>
       </div>
-      {/* A strip at the card's foot: what the "Sobre los datos" card holds,
-          and the link down to it on the right (stacks below sm). */}
-      <div className="flex flex-col gap-1 border-t border-stone-100 bg-stone-50 px-5 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <p className="text-neutral-600">Qué medimos, de dónde vienen los datos y cómo se calcula cada gráfica.</p>
+      {/* A strip at the card's foot with the link down to the "Sobre los
+          datos" card on the right. */}
+      <div className="flex justify-end border-t border-stone-100 bg-stone-50 px-5 py-3 text-sm">
         <a
           href="#sobre-los-datos"
           className="inline-flex shrink-0 items-center gap-1 font-medium text-neutral-800 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
