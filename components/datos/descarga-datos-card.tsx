@@ -79,9 +79,10 @@ const DICCIONARIO: InfoTab = {
           </tbody>
         </table>
       </div>
-      {/* Fuente, Licencia and Cómo citar: each with a heading in the same
-          format as the panel's "Diccionario de datos" title. */}
-      <div className="mt-5 space-y-4 border-t border-stone-200 pt-5">
+      {/* Fuente, Licencia and Cómo citar side by side (one column below md),
+          each with a heading in the same format as the panel's "Diccionario
+          de datos" title. */}
+      <div className="mt-5 grid gap-4 border-t border-stone-200 pt-5 md:grid-cols-3 md:gap-6">
         <div>
           <h4 className="font-semibold text-neutral-800">Fuente</h4>
           <p className="mt-0.5">
