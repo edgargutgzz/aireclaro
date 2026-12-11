@@ -54,7 +54,7 @@ const GRUPOS: { titulo: string; bloques: { titulo: string; texto: React.ReactNod
             <a href="https://sinaica.inecc.gob.mx" target="_blank" rel="noopener noreferrer" className={LINK}>
               SINAICA
             </a>
-            . Se actualizan el día 1 de cada mes con el mes anterior.
+            .
           </>
         ),
       },
