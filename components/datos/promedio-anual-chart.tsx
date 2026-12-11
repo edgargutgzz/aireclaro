@@ -105,7 +105,11 @@ function infoTab(pollutant: Pollutant): InfoTab {
         La estación se considera con datos suficientes para presentar su
         promedio anual si al menos tres de los cuatro trimestres son
         válidos; un trimestre es válido cuando la estación reportó
-        mediciones en al menos el 75% de sus días.
+        mediciones en al menos el 75% de sus días.{" "}
+        <a href="#metodologia-promedio-anual" className="font-medium text-neutral-700 underline underline-offset-2 hover:text-neutral-900">
+          Ver metodología
+        </a>
+        .
       </>
     ),
   };

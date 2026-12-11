@@ -13,6 +13,7 @@ import PromedioAnualEstacion from "@/components/datos/promedio-anual-estacion";
 import PromedioAnualSkeleton from "@/components/datos/promedio-anual-skeleton";
 import DescargaDatos from "@/components/datos/descarga-datos";
 import DescargaDatosSkeleton from "@/components/datos/descarga-datos-skeleton";
+import Metodologia from "@/components/datos/metodologia";
 
 // DiasInsalubres reads a cached aggregate (see that component), but the
 // underlying query is occasionally slow/flaky (small Supabase instance,
@@ -103,6 +104,11 @@ export default function Datos() {
           <Suspense fallback={<DescargaDatosSkeleton />}>
             <DescargaDatos />
           </Suspense>
+        </div>
+        {/* #metodologia: linked from the header's Metodología tab and each
+            chart's Cómo se calcula; each rule has its own anchor inside. */}
+        <div id="metodologia" className="mt-16 scroll-mt-6">
+          <Metodologia />
         </div>
       </div>
     </div>

@@ -45,6 +45,10 @@ export const GENERAL_TABS: InfoTab[] = [
         >
           NOM-025-SSA1-2021
         </a>
+        . El detalle de cada regla está en la{" "}
+        <a href="#metodologia" className="font-medium text-neutral-700 underline underline-offset-2 hover:text-neutral-900">
+          metodología
+        </a>
         .
       </>
     ),
