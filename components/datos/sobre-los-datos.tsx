@@ -58,6 +58,11 @@ const GRUPOS: { titulo: string; bloques: { titulo: string; texto: React.ReactNod
           </>
         ),
       },
+    ],
+  },
+  {
+    titulo: "Cómo se calcula",
+    bloques: [
       {
         titulo: "Día con datos",
         texto: (
@@ -67,11 +72,6 @@ const GRUPOS: { titulo: string; bloques: { titulo: string; texto: React.ReactNod
           </>
         ),
       },
-    ],
-  },
-  {
-    titulo: "Cómo se calcula",
-    bloques: [
       {
         titulo: "Promedio diario",
         texto: (
