@@ -140,11 +140,7 @@ export function infoTab(pollutant: Pollutant): InfoTab {
         Un día se contabiliza como &ldquo;Con datos&rdquo; cuando alguna
         estación de monitoreo registró al menos el 75% de las horas del día
         con una medición válida de {POLLUTANT_LABEL[pollutant]}; de lo
-        contrario, se contabiliza como &ldquo;Datos insuficientes&rdquo;.{" "}
-        <a href="#metodologia-dia-con-datos" className="font-medium text-neutral-700 underline underline-offset-2 hover:text-neutral-900">
-          Ver metodología
-        </a>
-        .
+        contrario, se contabiliza como &ldquo;Datos insuficientes&rdquo;.
       </>
     ),
   };
