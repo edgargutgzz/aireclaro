@@ -119,8 +119,6 @@ function infoTab(pollutant: Pollutant, compare: boolean, year: number | null): I
         menos una estación supera el límite de {label}
         {year !== null && <> en {year}</>}: {inicio} µg/m³
         {fin !== inicio && <> ({fin} µg/m³ desde el 27 de diciembre)</>}.
-        Un día se contabiliza solo si alguna estación registró al menos 18 de
-        24 horas.
       </>
     ),
   };
