@@ -52,7 +52,7 @@ const GRUPOS: { titulo: string; bloques: { titulo: string; texto: React.ReactNod
             </a>{" "}
             en la Zona Metropolitana de Monterrey, publicadas por{" "}
             <a href="https://sinaica.inecc.gob.mx" target="_blank" rel="noopener noreferrer" className={LINK}>
-              SINAICA (INECC)
+              SINAICA
             </a>
             . Se actualizan el día 1 de cada mes con el mes anterior.
           </>
