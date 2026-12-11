@@ -1,20 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
-import { Info } from "lucide-react";
-import { GENERAL_TABS } from "@/components/datos/datos-general-info";
+import { ArrowDown, BookOpen, Info } from "lucide-react";
 
-// The dashboard's top panel: title and the data's period/cadence, then a tab
-// bar along its foot for the "about the data" texts (source, methodology,
-// pollutants, health). Plain text tabs, not pills, so they read as the
-// page's reference navigation rather than more chart controls: the open one
-// is darker and underlined, and its text opens right under the bar.
-// Clicking the open tab closes it. Below lg the bar scrolls sideways; from lg it's a plain row (no scroller,
-// which made hovers flicker before).
+// The dashboard's top panel: title and the data's period/cadence, then one
+// link along its foot down to the "Sobre los datos" card at the end of the
+// page (components/datos/sobre-los-datos.tsx), which replaced the four
+// "about the data" tabs on 2026-12-11.
 export default function DatosHeader({ periodo }: { periodo: { corto: string; largo: string } | null }) {
-  const [abierta, setAbierta] = useState<string | null>(null);
-  const panelId = useId();
-  const tab = GENERAL_TABS.find((t) => t.id === abierta);
 
   return (
     <>
@@ -64,39 +56,17 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
           ))}
         </dl>
       </div>
-      {/* The "about the data" tabs, below a hairline at the card's foot. */}
-      <nav
-        aria-label="Sobre los datos"
-        className="overflow-x-auto border-t border-stone-100 lg:overflow-visible"
-      >
-        <div className="flex w-max items-center gap-6 px-5">
-          {GENERAL_TABS.map(({ id, label, icon: Icon }) => {
-            const open = abierta === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setAbierta(open ? null : id)}
-                aria-expanded={open}
-                aria-controls={panelId}
-                className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15 ${
-                  open
-                    ? "border-stone-800 text-neutral-900"
-                    : "border-transparent text-neutral-500 hover:text-neutral-800"
-                }`}
-              >
-                <Icon className="h-4 w-4" aria-hidden />
-                {label}
-              </button>
-            );
-          })}
-        </div>
-      </nav>
-      {tab && (
-        <div id={panelId} className="border-t border-stone-100 px-5 py-4">
-          <div className="text-sm leading-relaxed text-neutral-600">{tab.body}</div>
-        </div>
-      )}
+      {/* Link down to the "Sobre los datos" card, below a hairline at the card's foot. */}
+      <div className="border-t border-stone-100 px-5">
+        <a
+          href="#sobre-los-datos"
+          className="inline-flex items-center gap-1.5 py-3 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
+        >
+          <BookOpen className="h-4 w-4" aria-hidden />
+          Sobre los datos
+          <ArrowDown className="h-3.5 w-3.5" aria-hidden />
+        </a>
+      </div>
     </header>
     </>
   );

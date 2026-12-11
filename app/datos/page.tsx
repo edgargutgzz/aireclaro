@@ -13,6 +13,7 @@ import PromedioAnualEstacion from "@/components/datos/promedio-anual-estacion";
 import PromedioAnualSkeleton from "@/components/datos/promedio-anual-skeleton";
 import DescargaDatos from "@/components/datos/descarga-datos";
 import DescargaDatosSkeleton from "@/components/datos/descarga-datos-skeleton";
+import SobreLosDatos from "@/components/datos/sobre-los-datos";
 
 // DiasInsalubres reads a cached aggregate (see that component), but the
 // underlying query is occasionally slow/flaky (small Supabase instance,
@@ -103,6 +104,10 @@ export default function Datos() {
           <Suspense fallback={<DescargaDatosSkeleton />}>
             <DescargaDatos />
           </Suspense>
+        </div>
+        {/* #sobre-los-datos: the header's link lands here. */}
+        <div id="sobre-los-datos" className="mt-16 scroll-mt-6">
+          <SobreLosDatos />
         </div>
       </div>
     </div>
