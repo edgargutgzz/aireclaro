@@ -104,8 +104,7 @@ function infoTab(pollutant: Pollutant): InfoTab {
       <>
         Es el promedio de todos los días con datos del año, y solo se calcula
         para años completos. Se muestra si al menos 3 de los 4 trimestres
-        tienen datos en el 75% de sus días. Las líneas marcan el límite anual
-        de la norma y la guía de la OMS.
+        tienen datos en el 75% de sus días.
       </>
     ),
   };
