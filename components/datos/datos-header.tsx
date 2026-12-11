@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowDown, BookOpen, Info } from "lucide-react";
+import { ArrowRight, Info } from "lucide-react";
 
-// The dashboard's top panel: title and the data's period/cadence, then one
-// link along its foot down to the "Sobre los datos" card at the end of the
+// The dashboard's top panel: title and the data's period/cadence, then a strip
+// along its foot (a one-line summary + link) down to the "Sobre los datos" card at the end of the
 // page (components/datos/sobre-los-datos.tsx), which replaced the four
 // "about the data" tabs on 2026-12-11.
 export default function DatosHeader({ periodo }: { periodo: { corto: string; largo: string } | null }) {
@@ -56,15 +56,16 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
           ))}
         </dl>
       </div>
-      {/* Link down to the "Sobre los datos" card, below a hairline at the card's foot. */}
-      <div className="border-t border-stone-100 px-5">
+      {/* A strip at the card's foot: what the "Sobre los datos" card holds,
+          and the link down to it on the right (stacks below sm). */}
+      <div className="flex flex-col gap-1 border-t border-stone-100 bg-stone-50 px-5 py-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <p className="text-neutral-600">Qué medimos, de dónde vienen los datos y cómo se calcula cada gráfica.</p>
         <a
           href="#sobre-los-datos"
-          className="inline-flex items-center gap-1.5 py-3 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
+          className="inline-flex shrink-0 items-center gap-1 font-medium text-neutral-800 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
         >
-          <BookOpen className="h-4 w-4" aria-hidden />
           Sobre los datos
-          <ArrowDown className="h-3.5 w-3.5" aria-hidden />
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </a>
       </div>
     </header>
