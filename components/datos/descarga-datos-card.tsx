@@ -25,57 +25,77 @@ const PARAMETRO_OPTIONS: { value: Parametro; label: string }[] = [
   { value: "PM10", label: "PM10" },
 ];
 
-// The CSV's columns, in file order, each with a value from a real row
-// (Guadalupe, 2026-01-12 03:00).
-const COLUMNAS: { nombre: string; ejemplo: string; descripcion: string }[] = [
-  { nombre: "fecha", ejemplo: "2026-01-12", descripcion: "Día de la medición." },
-  { nombre: "hora", ejemplo: "3", descripcion: "Hora de la medición, de 0 a 23." },
-  { nombre: "sensor_id", ejemplo: "SE", descripcion: "Clave de la estación en SINAICA." },
-  { nombre: "estacion", ejemplo: "Guadalupe", descripcion: "Nombre de la estación." },
-  { nombre: "parametro", ejemplo: "PM2.5", descripcion: "Contaminante medido, PM2.5 o PM10." },
-  { nombre: "valor", ejemplo: "4.09", descripcion: "Concentración en µg/m³. Vacío si la estación no reportó esa hora." },
-  { nombre: "val", ejemplo: "1", descripcion: "Indicador de validez reportado por SINAICA." },
+// The CSV's columns, in file order, each with its type and a value from a
+// real row (Guadalupe, 2026-01-12 03:00).
+const COLUMNAS: { nombre: string; tipo: string; ejemplo: string; descripcion: string }[] = [
+  { nombre: "fecha", tipo: "Fecha", ejemplo: "2026-01-12", descripcion: "Día de la medición." },
+  { nombre: "hora", tipo: "Número", ejemplo: "3", descripcion: "Hora de la medición, de 0 a 23." },
+  { nombre: "sensor_id", tipo: "Texto", ejemplo: "SE", descripcion: "Clave de la estación en SINAICA." },
+  { nombre: "estacion", tipo: "Texto", ejemplo: "Guadalupe", descripcion: "Nombre de la estación." },
+  { nombre: "parametro", tipo: "Texto", ejemplo: "PM2.5", descripcion: "Contaminante medido, PM2.5 o PM10." },
+  { nombre: "valor", tipo: "Número", ejemplo: "4.09", descripcion: "Concentración en µg/m³. Vacío si la estación no reportó esa hora." },
+  { nombre: "val", tipo: "Número", ejemplo: "1", descripcion: "Indicador de validez reportado por SINAICA." },
 ];
 
 const LINK = "font-medium text-neutral-700 underline underline-offset-2 hover:text-neutral-900";
 
 // The card header's Diccionario (the same button and panel as a chart's
-// Cómo se calcula): one small card per column (name, an example value, what it
-// means), then source, license and citation in a quieter footer.
+// Cómo se calcula): a title and one line saying what it is, a plain table
+// with one row per CSV column (the standard data-dictionary layout, no boxes),
+// then source, license and citation at the same text size.
 const DICCIONARIO: InfoTab = {
   id: "diccionario",
   label: "Diccionario",
   icon: BookOpen,
   body: (
     <div>
-      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {COLUMNAS.map((c) => (
-          <li key={c.nombre} className="rounded-xl border border-stone-200 bg-white px-3.5 py-3">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-mono text-[13px] font-medium text-neutral-800">{c.nombre}</span>
-              <span className="truncate font-mono text-xs text-neutral-500">{c.ejemplo}</span>
-            </div>
-            <p className="mt-1.5 text-[13px] leading-snug text-neutral-600">{c.descripcion}</p>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-4 space-y-1.5 border-t border-stone-200 pt-4 text-xs leading-relaxed text-neutral-500">
+      <h4 className="font-semibold text-neutral-800">Diccionario de datos</h4>
+      <p className="mt-0.5">Qué significa cada columna del archivo CSV que descargas.</p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[560px] text-left">
+          <thead>
+            <tr className="border-b border-stone-200 text-xs text-neutral-500">
+              <th className="py-2 pr-4 font-medium">Columna</th>
+              <th className="py-2 pr-4 font-medium">Tipo</th>
+              <th className="py-2 pr-4 font-medium">Ejemplo</th>
+              <th className="py-2 font-medium">Descripción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {COLUMNAS.map((c) => (
+              <tr key={c.nombre} className="border-b border-stone-100 align-top last:border-0">
+                <td className="whitespace-nowrap py-2 pr-4 font-mono text-[13px] font-medium text-neutral-800">
+                  {c.nombre}
+                </td>
+                <td className="py-2 pr-4">
+                  <span className="whitespace-nowrap rounded-md bg-stone-100 px-1.5 py-0.5 text-xs font-medium text-neutral-500">
+                    {c.tipo}
+                  </span>
+                </td>
+                <td className="whitespace-nowrap py-2 pr-4 font-mono text-[13px] text-neutral-500">{c.ejemplo}</td>
+                <td className="py-2">{c.descripcion}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-4 space-y-2 border-t border-stone-200 pt-4">
         <p>
-          <span className="font-medium text-neutral-700">Fuente:</span> estaciones del SIMA, obtenidas del{" "}
+          <span className="font-semibold text-neutral-800">Fuente:</span> estaciones del SIMA, obtenidas del{" "}
           <a href="https://sinaica.inecc.gob.mx" target="_blank" rel="noopener noreferrer" className={LINK}>
             Sistema Nacional de Información de la Calidad del Aire (SINAICA)
           </a>
           .
         </p>
         <p>
-          <span className="font-medium text-neutral-700">Licencia:</span> esta compilación se publica bajo{" "}
+          <span className="font-semibold text-neutral-800">Licencia:</span> esta compilación se publica bajo{" "}
           <a href={DATA_LICENSE.deedUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
             {DATA_LICENSE.name}
           </a>
           . Las mediciones son de SINAICA (INECC); al usarlas, cita a SINAICA como fuente original.
         </p>
         <p>
-          <span className="font-medium text-neutral-700">Cómo citar:</span> {DATA_CITATION}
+          <span className="font-semibold text-neutral-800">Cómo citar:</span> {DATA_CITATION}
         </p>
       </div>
     </div>
