@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Info } from "lucide-react";
 import { GENERAL_TABS } from "@/components/datos/datos-general-info";
 
 // The dashboard's top panel: title and the data's period/cadence, then a tab
@@ -17,24 +16,6 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
   const tab = GENERAL_TABS.find((t) => t.id === abierta);
 
   return (
-    <>
-      {/* Temporary notice for the Nov 12 2026 SIMA -> SINAICA gap. Remove
-          once November is reloaded with ?month=2026-11. */}
-      <div className="mb-3 flex gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm leading-relaxed text-neutral-700">
-        <Info className="mt-[3px] h-4 w-4 flex-shrink-0 text-neutral-500" aria-hidden />
-        <p>
-          Desde el 12 de noviembre,{" "}
-          <a
-            href="https://sinaica.inecc.gob.mx"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-neutral-800 underline underline-offset-4 hover:text-neutral-950"
-          >
-            SINAICA
-          </a>{" "}
-          no ha publicado los datos de las estaciones de SIMA. Actualizaremos noviembre y diciembre en cuanto estén disponibles.
-        </p>
-      </div>
     <header className="mb-6 overflow-hidden rounded-2xl border border-stone-200 bg-white">
       {/* Title on the left, the two facts as label-over-value stats on the
           right (from lg; stacked under the title before). */}
@@ -98,6 +79,5 @@ export default function DatosHeader({ periodo }: { periodo: { corto: string; lar
         </div>
       )}
     </header>
-    </>
   );
 }
