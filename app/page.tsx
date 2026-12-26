@@ -83,12 +83,14 @@ export default async function Home() {
           longer centered in the leftover screen), in one white card with the
           live card's border. The photo bleeds to the card's edges (no
           padding on its side, 2026-11-05); the card clips its corners. Text
-          and photo stacked (2026-12-26): the title and paragraph side by
-          side from lg, bottom-aligned, the photo full width under them.
+          and photo stacked (2026-12-26): the photo full width first, then
+          the title and paragraph side by side from lg, bottom-aligned.
           The paragraph is measured in ch. */}
       <div className="pb-24 lg:pb-32">
         <div className="mx-auto w-full max-w-7xl px-6 pt-10 lg:px-8 lg:pt-14">
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+            <AirQualitySlider />
+
             <div className="grid grid-cols-1 gap-4 px-5 py-6 sm:p-6 lg:grid-cols-2 lg:items-end lg:gap-12 lg:p-10">
               <h1 className="text-3xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-4xl">
                 Trabajamos por una mejor{" "}
@@ -100,8 +102,6 @@ export default async function Home() {
                 del aire en la Zona Metropolitana de Monterrey.
               </p>
             </div>
-
-            <AirQualitySlider />
           </div>
         </div>
       </div>
