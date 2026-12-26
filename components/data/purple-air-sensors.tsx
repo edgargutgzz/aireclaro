@@ -9,10 +9,7 @@ async function fetchPurpleAirSensors() {
     .eq("estatus", "activo")
     .neq("sensor_id", 146946)
     .neq("sensor_id", 56441)
-    .neq("sensor_id", 34499) // San Patricio #106
-
     .neq("sensor_id", 121825) // Grupo Reforma Sierra Madre
-    .neq("sensor_id", 286186) // García Online
     .neq("sensor_id", 221219) // IMPLAN-Sustentabilidad, Saltillo (stuck at 227.4, A 272 vs B 183, 2026-12-02)
     .neq("sensor_id", 292891); // TEC-AMM-RC-004, Juárez (stuck at 217.8, A 264.5 vs B 171.2, 2026-12-26)
   // purpleair_sensores is a history of every sensor ever registered: when a
