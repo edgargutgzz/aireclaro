@@ -94,8 +94,7 @@ export default async function Home() {
             <div className="grid grid-cols-1 gap-4 px-5 py-6 sm:p-6 lg:grid-cols-2 lg:items-end lg:gap-12 lg:p-10">
               <h1 className="text-3xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-4xl lg:text-[42px]">
                 Trabajamos por una mejor{" "}
-                {/* Its own line on phones only (2026-12-26). */}
-                <span className="block text-[#226caf] md:inline">calidad del aire.</span>
+                <span className="text-[#226caf]">calidad del aire.</span>
               </h1>
               <p className="max-w-[45ch] text-base leading-relaxed text-neutral-700">
                 Somos una organización de la sociedad civil dedicada a generar
