@@ -1069,18 +1069,37 @@ export default function MapaSensors({
           text's contrast. It always shows the air right
           now and what to do about it (AirNowPanel, from the default station:
           the worst official one, pickDefaultSensor). No station header or
-          source note: it is the page's summary, and a pick on the map never changes it (the
-          picked station gets its own card over the map). Mobile carries this
+          source note: it is the page's summary; a pick on the map takes its
+          place until closed (2026-12-26). Mobile carries this
           as the bottom sheet's resting station. */}
       {/* The left column (2026-11-10): the sidebar, then the map toolbar as
           its own glass card 16px under it, the same width. */}
       <div className="absolute bottom-6 left-6 top-6 z-20 hidden w-panel-lg flex-col gap-4 md:flex">
-      <aside aria-label="Calidad del aire" className="glass flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl">
-        {summarySelection && (
-          <AirNowPanel
-            subject={summarySelection}
-            freshness={summaryFreshness}
-          />
+      {/* A picked station takes the sidebar's place, as on mobile
+          (2026-12-26; it had its own card at the top right before). Escape,
+          a click on empty map or on the same marker bring the summary back. */}
+      <aside
+        aria-label={selectedSensor ? `Estación ${displayName(selectedSensor.sensor)}` : "Calidad del aire"}
+        className="glass flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl"
+      >
+        {selectedSensor ? (
+          <>
+            <StationPanel
+              subject={selectedSensor}
+              freshness={freshness}
+              copied={copied}
+              onCopyCoords={() => copyCoords(selectedSensor.sensor.lat, selectedSensor.sensor.lon)}
+              onClose={closeCard}
+            />
+            <span role="status" className="sr-only">{copied ? 'Coordenadas copiadas' : ''}</span>
+          </>
+        ) : (
+          summarySelection && (
+            <AirNowPanel
+              subject={summarySelection}
+              freshness={summaryFreshness}
+            />
+          )
         )}
       </aside>
         <MapToolbar
@@ -1123,36 +1142,6 @@ export default function MapaSensors({
         </ul>
       </div>
 
-      {/* Desktop right column: a picked station's card at the top (the
-          toolbar moved to the bottom-left, 2026-11-09). No freshness pill on desktop (removed 2026-11-03): the
-          sidebar's header carries the time. On mobile the panel and legend
-          are bottom sheets and freshness rides the Capas button's row. */}
-      <div className="pointer-events-none absolute bottom-14 right-6 top-6 z-10 hidden w-panel-lg flex-col items-end gap-2 md:flex">
-        {/* A picked station's card, at the top. Opened by a marker or a
-            ?sensor= link; Escape, a click on empty map or on the same marker
-            close it (no header or X since 2026-11-11). The sidebar never
-            changes with it. */}
-        {selectedSensor && (
-          <div
-            role="region"
-            aria-label={`Estación ${displayName(selectedSensor.sensor)}`}
-            className="glass pointer-events-auto flex min-h-0 w-full flex-shrink flex-col overflow-hidden rounded-2xl"
-            // Sized by its content (2026-11-12; it matched the left column's
-            // height from 2026-11-11), up to the screen, then it scrolls.
-          >
-            <StationPanel
-              subject={selectedSensor}
-              freshness={freshness}
-              copied={copied}
-              onCopyCoords={() => copyCoords(selectedSensor.sensor.lat, selectedSensor.sensor.lon)}
-              onClose={closeCard}
-            />
-            <span role="status" className="sr-only">{copied ? 'Coordenadas copiadas' : ''}</span>
-          </div>
-        )}
-
-
-      </div>
 
       {/* Mobile: one row just above the resting sheet, hidden while it is
           open: the time pill (the reading the sheet shows) at the left edge,
