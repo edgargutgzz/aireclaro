@@ -323,11 +323,11 @@ export default function MapaSensors({
     const def = pickDefaultSensor(sensors, data);
     return def ? buildSelection(def, data) : null;
   }, [sensors, data]);
-  // The station the map itself points at (pulse, freshness readout): only an
-  // explicit pick, at every width (2026-11-17; mobile pulsed its resting
-  // station before), since the summary is the air right now, not a
-  // selection on the map.
-  const activeSubject = selectedSensor;
+  // The station the map itself points at (pulse, freshness readout): the
+  // pick, else the station the air right now comes from, so it shows
+  // selected from the start (user call 2026-12-26; explicit picks only from
+  // 2026-11-17).
+  const activeSubject = selectedSensor ?? summarySelection;
   // The mobile sheet: the pick, else the air right now.
   const sheetSubject = selectedSensor ?? summarySelection;
 
@@ -361,11 +361,10 @@ export default function MapaSensors({
   const sheetFreshness = selectedSensor ? freshness : summaryFreshness;
 
 
-  // The marker that wears the pulse: activeSubject (mobile: the pick, else the
-  // default the sheet rests on; desktop: only a pick). The desktop sidebar's
-  // station is no longer marked selected on the map (2026-11-11, it was
-  // since 2026-11-09). Mirrored into refs so the map event handlers read the
-  // current value without being rebuilt on each pick.
+  // The marker that wears the pulse: activeSubject (the pick, else the
+  // station the air right now comes from, at every width, 2026-12-26).
+  // Mirrored into refs so the map event handlers read the current value
+  // without being rebuilt on each pick.
   const activeSensorId = activeSubject?.sensor.sensor_id ?? null;
   activeSensorIdRef.current = activeSensorId;
 
