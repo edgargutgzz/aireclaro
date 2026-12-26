@@ -1112,7 +1112,7 @@ export default function MapaSensors({
           estados={estados}
           hiddenMunicipios={hiddenMunicipios}
           setHiddenMunicipios={setHiddenMunicipios}
-          currentPm25={summarySelection?.pm25 ?? null}
+          currentPm25={(selectedSensor ?? summarySelection)?.pm25 ?? null}
         />
       </div>
 
@@ -1175,7 +1175,7 @@ export default function MapaSensors({
           estados={estados}
           hiddenMunicipios={hiddenMunicipios}
           setHiddenMunicipios={setHiddenMunicipios}
-          currentPm25={summarySelection?.pm25 ?? null}
+          currentPm25={(selectedSensor ?? summarySelection)?.pm25 ?? null}
         />
       )}
 
