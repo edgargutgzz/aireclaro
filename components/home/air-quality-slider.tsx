@@ -6,9 +6,11 @@ import Image from "next/image";
 // Ported from observatoriodelaire.com's homepage hero (same component, same
 // photos), with next/image in place of <img> so the photos ship resized.
 
-const SIZES = "(min-width: 1280px) 820px, (min-width: 1024px) 67vw, 100vw";
+// Full width of the homepage card since 2026-12-26 (max-w-7xl less padding).
+const SIZES = "(min-width: 1280px) 1216px, 100vw";
 
-// The box is narrower than the 16:9 photos, so they're cropped near the left
+// On phones the box is narrower than the 16:9 photos (on desktop it is wider,
+// so they crop top and bottom instead), so they're cropped near the left
 // edge, where the Cerro de la Silla is: the clean photo a tenth in, the
 // polluted one from the edge itself and enlarged 10% from there, which nudges
 // its scene to the right (it has no more photo to its left to show).
