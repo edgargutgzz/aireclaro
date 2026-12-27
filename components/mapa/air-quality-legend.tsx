@@ -68,11 +68,20 @@ export function ScaleBar({ className = "", labels = "thresholds", current = null
 // level-tinted disc, like the recommendation rows' icon discs, holding a dot
 // in the level's `color` with its `ink` hairline (the marker's own rim
 // pairing, so a disc on the map reads straight back to a row).
-export function LevelList() {
+// `current`: a PM2.5 reading whose level row is tinted and bolder (the
+// homepage's air card, 2026-12-27). `flush`: no border or corners of its own,
+// for a list inside another card.
+export function LevelList({ current = null, flush = false }: { current?: number | null; flush?: boolean }) {
+  const currentLabel = current != null ? IMECA_LEVELS.find((level) => current <= level.limit)?.label : undefined;
   return (
-    <ul className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+    <ul className={`overflow-hidden bg-white ${flush ? "" : "rounded-2xl border border-stone-200"}`}>
       {IMECA_LEVELS.map((level) => (
-        <li key={level.label} className="flex items-center gap-3 border-t border-stone-100 px-4 py-3 first:border-t-0">
+        <li
+          key={level.label}
+          aria-current={level.label === currentLabel ? "true" : undefined}
+          className="flex items-center gap-3 border-t border-stone-100 px-4 py-3 first:border-t-0"
+          style={level.label === currentLabel ? { backgroundColor: `color-mix(in srgb, ${level.color} 10%, white)` } : undefined}
+        >
           <span
             aria-hidden="true"
             className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full"
