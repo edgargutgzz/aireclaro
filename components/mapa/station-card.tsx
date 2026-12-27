@@ -106,8 +106,6 @@ export function RecRow({ icons, who, advice, info, lead = false, full }: { icons
 // value right, in the level's numberInk, with a pale-tint foot carrying the
 // reading's time. Shared by the map's desktop sidebar (AirNowPanel) and the
 // homepage card (components/home/air-now-card.tsx).
-// `flush` drops its own border and corners, for when it sits inside another
-// card (the homepage's air card, 2026-12-27).
 // `stretch` fills its container's height (the homepage card, beside the
 // advice card), the level block growing and the foot staying at the bottom.
 // `place` names where the reading stands for in the foot, right of the time:
@@ -120,7 +118,7 @@ export function RecRow({ icons, who, advice, info, lead = false, full }: { icons
 // one line didn't fit every level): the "Calidad del aire" label, then the
 // level left and the value right. A tap opens the sheet, which shows the
 // solid card.
-export function AirNowHeader({ subject, freshness, stretch = false, place, placeIcon: PlaceIcon = MapPin, hideFoot = false, compact = false, flush = false }: { subject: SelectedSensor; freshness: Freshness | null; stretch?: boolean; place?: string; placeIcon?: LucideIcon; hideFoot?: boolean; compact?: boolean; flush?: boolean }) {
+export function AirNowHeader({ subject, freshness, stretch = false, place, placeIcon: PlaceIcon = MapPin, hideFoot = false, compact = false }: { subject: SelectedSensor; freshness: Freshness | null; stretch?: boolean; place?: string; placeIcon?: LucideIcon; hideFoot?: boolean; compact?: boolean }) {
   const quality = getQualityInfo(subject.pm25);
   const onFill = quality && subject.pm25 !== null ? getMarkerNumberInk(subject.pm25) : undefined;
   if (compact && quality && subject.pm25 !== null) {
@@ -156,7 +154,7 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
   }
   return (
     quality ? (
-      <div className={`overflow-hidden ${flush ? "" : "rounded-xl border border-stone-200"} ${stretch ? "flex h-full flex-col" : ""}`} style={{ backgroundColor: quality.color, color: onFill }}>
+      <div className={`overflow-hidden rounded-xl border border-stone-200 ${stretch ? "flex h-full flex-col" : ""}`} style={{ backgroundColor: quality.color, color: onFill }}>
         <div className={`flex items-baseline-last justify-between gap-3 p-6 ${stretch ? "flex-1" : ""}`}>
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase leading-none tracking-wide">Calidad del aire</p>
@@ -168,10 +166,8 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
               stretched desktop card). Under sm they grow with the screen,
               36 to 44px; "Extrem. mala" follows its own width so it never
               runs into the unit. 24px padding and a 12px label gap. A step larger on the
-              homepage's desktop card (stretch, 2026-11-05), except "Extrem.
-              mala", which stays 44 there: the card is 5 of 12 columns since
-              2026-12-27. */}
-          <p className={`mt-3 whitespace-nowrap font-extrabold leading-none tracking-tight sm:mt-2.5 sm:text-[44px] ${quality.label === "Extremadamente mala" ? "text-[clamp(28px,calc((100vw_-_180px)/5.6),44px)]" : "text-[clamp(36px,10vw,44px)]"} ${stretch ? `lg:mt-3 ${quality.label === "Extremadamente mala" ? "" : "lg:text-[56px]"}` : ""}`}>
+              homepage's desktop card (stretch, 2026-11-05). */}
+          <p className={`mt-3 whitespace-nowrap font-extrabold leading-none tracking-tight sm:mt-2.5 sm:text-[44px] ${quality.label === "Extremadamente mala" ? "text-[clamp(28px,calc((100vw_-_180px)/5.6),44px)]" : "text-[clamp(36px,10vw,44px)]"} ${stretch ? "lg:mt-3 lg:text-[56px]" : ""}`}>
               {quality.label === "Extremadamente mala" ? (
                 <>
                   <span aria-hidden="true">Extrem. mala</span>
