@@ -6,6 +6,7 @@ import { UsersRound } from "lucide-react";
 import { getQualityInfo, type QualityInfo } from "@/lib/air-quality";
 import { AirNowHeader, RecRow, groupByAdvice } from "@/components/mapa/station-card";
 import { toFreshness } from "@/components/mapa/lib";
+import { ScaleBar } from "@/components/mapa/air-quality-legend";
 import type { SelectedSensor } from "@/components/mapa/types";
 
 // The homepage's live card, left of the banner (2026-12-27; it sat above the
@@ -45,9 +46,17 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
           <AirNowHeader subject={subject} freshness={freshness} stretch flush place="Zona Metropolitana de Monterrey" />
           <span className="sr-only">Ver el mapa</span>
         </Link>
-        <div className="flex flex-1 flex-col justify-center">
+        {/* The map's scale (2026-12-27), its dot on the level, then the
+            advice; the card's spare height beside the banner is shared out
+            evenly between them. */}
+        <div className="flex flex-1 flex-col justify-evenly">
+          <div className="px-6 pb-1 pt-5">
+            <ScaleBar labels="ends" current={subject.pm25} />
+          </div>
+          <div>
           <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
           <SensitiveGroups info={quality} />
+          </div>
         </div>
       </div>
     </section>
