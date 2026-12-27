@@ -4,6 +4,7 @@ import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, sectionCard } from "@/lib/metadat
 import { SITE_URL } from "@/lib/site";
 import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
+import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
 import PurpleAirSensors from "@/components/data/purple-air-sensors";
 import PurpleAirData from "@/components/data/purple-air-data";
@@ -71,32 +72,31 @@ async function getAirNow() {
 
 export default async function Home() {
   const airNow = await getAirNow().catch(() => null);
+  const hasAir = airNow !== null && getQualityInfo(airNow.pm25) !== null;
   return (
-    // The live card first, then the hero, centered in what's left of the
-    // screen. Ends like every page (pb-24 lg:pb-32 before the footer).
+    // The live card and the hero side by side from lg (2026-12-27): the air
+    // card left (5 of 12 columns), the banner right, both the row's height.
+    // Stacked on a phone, the air card first. Without a live reading the
+    // banner takes the full width. Ends like every page (pb-24 lg:pb-32
+    // before the footer).
     <div className="flex min-h-below-header flex-col">
       <JsonLd data={websiteSchema} />
-      <AirNowCard subject={airNow} />
       <LiveRefresh />
-      {/* The hero, toned down 2026-11-04: the live card above is the page's
-          main content now. It sits a fixed distance under the live card (no
-          longer centered in the leftover screen), in one white card with the
-          live card's border. The photo bleeds to the card's edges (no
-          padding on its side, 2026-11-05); the card clips its corners. Text
-          and photo stacked (2026-12-26): the photo full width first, then
-          the title and paragraph side by side from lg, bottom-aligned.
-          The paragraph is measured in ch. */}
-      <div className="pb-24 lg:pb-32">
-        <div className="mx-auto w-full max-w-7xl px-6 pt-10 lg:px-8 lg:pt-14">
-          <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+      <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-8 lg:px-8 lg:pb-32">
+        <div className={`grid grid-cols-1 gap-6 lg:items-stretch lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
+          <AirNowCard subject={airNow} />
+          {/* The hero, toned down 2026-11-04: one white card, the photo
+              bleeding to its edges (the card clips its corners), the title
+              and paragraph under it. On desktop the photo takes the card's
+              spare height. The paragraph is measured in ch. */}
+          <div className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
             <AirQualitySlider />
-
-            <div className="grid grid-cols-1 gap-4 px-5 py-6 sm:p-6 lg:grid-cols-2 lg:items-end lg:gap-12 lg:p-10">
-              <h1 className="text-3xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-4xl lg:text-[42px]">
+            <div className="flex flex-col gap-4 px-5 py-6 sm:p-6 lg:p-8">
+              <h1 className="text-3xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-4xl">
                 Trabajamos por una mejor{" "}
                 <span className="text-[#226caf]">calidad del aire.</span>
               </h1>
-              <p className="max-w-[45ch] text-base leading-relaxed text-neutral-700">
+              <p className="max-w-[60ch] text-base leading-relaxed text-neutral-700">
                 Somos una organización de la sociedad civil dedicada a generar
                 esfuerzos colaborativos y fundamento técnico para mejorar la calidad
                 del aire en la Zona Metropolitana de Monterrey.

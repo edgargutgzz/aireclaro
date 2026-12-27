@@ -6,8 +6,8 @@ import Image from "next/image";
 // Ported from observatoriodelaire.com's homepage hero (same component, same
 // photos), with next/image in place of <img> so the photos ship resized.
 
-// Full width of the homepage card since 2026-12-26 (max-w-7xl less padding).
-const SIZES = "(min-width: 1280px) 1216px, 100vw";
+// The banner's 7 of 12 columns from lg (2026-12-27), full width below.
+const SIZES = "(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw";
 
 // On phones the box is narrower than the 16:9 photos (on desktop it is wider,
 // so they crop top and bottom instead), so they're cropped near the left
@@ -147,7 +147,7 @@ export default function AirQualitySlider() {
       aria-valuenow={cleanPercent}
       aria-valuetext={`${cleanPercent}% aire limpio, ${100 - cleanPercent}% aire contaminado`}
       onKeyDown={handleKeyDown}
-      className="group relative h-[320px] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden focus-visible:outline-none md:h-[520px]"
+      className="group relative h-[320px] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden focus-visible:outline-none md:h-[440px] lg:h-auto lg:min-h-[360px] lg:flex-1"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
