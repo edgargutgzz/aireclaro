@@ -1,27 +1,26 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, UsersRound } from "lucide-react";
+import { ChevronRight, MapPin, UsersRound } from "lucide-react";
 import { getQualityInfo, type QualityInfo } from "@/lib/air-quality";
 import { AirNowHeader, RecRow, groupByAdvice } from "@/components/mapa/station-card";
 import { toFreshness } from "@/components/mapa/lib";
-import { LevelList } from "@/components/mapa/air-quality-legend";
+import { ScaleBar } from "@/components/mapa/air-quality-legend";
 import type { SelectedSensor } from "@/components/mapa/types";
 
 // The homepage's live card, left of the banner (2026-12-27; it sat above the
 // hero in two cards from 2026-11-03). One card, in order of importance: the
 // air right now (the map sidebar's level card, AirNowHeader, flush inside;
 // same station rule, pickDefaultSensor), then the health advice (Población
-// general shown, the sensitive groups one tap away, the official text as on
-// the map). The level opens the map. `subject` is null when no reading is
+// general and the sensitive groups, all shown, the official text as on the
+// map). The level opens the map. `subject` is null when no reading is
 // live anywhere: the card is hidden rather than shown empty (page.tsx then
 // gives the banner the full width).
 export default function AirNowCard({ subject }: { subject: SelectedSensor | null }) {
   // The reading's age needs the visitor's clock: null until mounted, then
   // re-read every minute, as on the map.
   const [now, setNow] = useState<number | null>(null);
-  const [groupsOpen, setGroupsOpen] = useState(false);
   useEffect(() => {
     const tick = () => setNow(Date.now());
     tick();
@@ -47,56 +46,40 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
           <AirNowHeader subject={subject} freshness={freshness} stretch flush place="Zona Metropolitana de Monterrey" />
           <span className="sr-only">Ver el mapa</span>
         </Link>
-        {/* The map's level list (2026-12-27), the current level tinted,
-            then Población general, which takes the card's spare height, and
-            the sensitive groups one tap away at the bottom. */}
-        <LevelList current={subject.pm25} flush />
-        <div className="flex flex-1 flex-col justify-center border-t border-stone-100">
-          <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
+        {/* The map's scale (2026-12-27), its dot on the level, then
+            Población general and the sensitive groups, at their
+            own spacing; the spare height beside the banner goes above the
+            link to the map, pinned at the bottom. */}
+        <div className="px-6 pb-1 pt-5">
+          <ScaleBar labels="ends" current={subject.pm25} />
         </div>
-        <SensitiveGroups info={quality} open={groupsOpen} onToggle={() => setGroupsOpen((v) => !v)} />
+        <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
+        <SensitiveGroups info={quality} />
+        <div className="flex-1" />
+        <Link
+          href="/calidad-del-aire"
+          className="flex items-center gap-2.5 border-t border-stone-100 px-6 py-4 text-[15px] font-semibold text-neutral-900 transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-stone-900/15"
+        >
+          <MapPin aria-hidden="true" className="h-[18px] w-[18px] flex-shrink-0 text-[#226caf]" />
+          <span className="min-w-0 flex-1">Ver la calidad del aire por estación</span>
+          <ChevronRight aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-neutral-400" />
+        </Link>
       </div>
     </section>
   );
 }
 
-// The sensitive groups behind a row in the same card: their icons overlapped
-// in the level-tinted discs, the label, a chevron. Open, one row per distinct
-// advice (groupByAdvice), exactly as the map sidebar lists them.
-function SensitiveGroups({ info, open, onToggle }: { info: QualityInfo; open: boolean; onToggle: () => void }) {
-  const bodyId = `home-grupos-${useId().replace(/:/g, "")}`;
-  const blocks = groupByAdvice(info);
-
+// The sensitive groups, listed open under Población general (2026-12-27,
+// option 4 of the mockups): one row per distinct advice (groupByAdvice),
+// exactly as the map sidebar lists them.
+function SensitiveGroups({ info }: { info: QualityInfo }) {
   return (
-    <div className="border-t border-stone-100">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        aria-controls={bodyId}
-        className="flex w-full items-center gap-3.5 px-[18px] py-3 text-left transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-stone-900/15"
-      >
-        <span aria-hidden="true" className="flex">
-          {blocks.flatMap((b) => b.groups).map((g, i) => (
-            <span
-              key={g.key}
-              className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-white ${i > 0 ? "-ml-2" : ""}`}
-              style={{ backgroundColor: `color-mix(in srgb, ${info.color} 14%, white)`, color: info.textColor }}
-            >
-              <g.icon className="h-3.5 w-3.5" />
-            </span>
-          ))}
-        </span>
-        <span className="min-w-0 flex-1 text-sm font-semibold text-neutral-900">Grupos sensibles</span>
-        <ChevronDown aria-hidden="true" className={`h-4 w-4 flex-shrink-0 text-neutral-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
-      </button>
-      <ul id={bodyId} hidden={!open}>
-        {blocks.map(({ advice, groups, full }) => (
-          <li key={advice} className="border-t border-stone-100">
-            <RecRow icons={groups.map((g) => g.icon)} who={groups.map((g) => g.label)} advice={advice} info={info} full={full} />
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul aria-label="Grupos sensibles">
+      {groupByAdvice(info).map(({ advice, groups, full }) => (
+        <li key={advice} className="border-t border-stone-100">
+          <RecRow icons={groups.map((g) => g.icon)} who={groups.map((g) => g.label)} advice={advice} info={info} full={full} />
+        </li>
+      ))}
+    </ul>
   );
 }
