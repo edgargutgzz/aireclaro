@@ -34,11 +34,13 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
   const freshness = toFreshness(subject, null, now);
 
   return (
-    <section aria-label="Calidad del aire ahora" className="h-full">
-      <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
+    // Two cards (2026-12-27, "Tarjetas separadas" option A): the level with
+    // the map's scale, then the advice with the link to the map, which takes
+    // the column's spare height beside the banner.
+    <section aria-label="Calidad del aire ahora" className="flex h-full flex-col gap-4">
+      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
         {/* The level opens the map (2026-11-03): the reading leads to where
-            it comes from. It keeps its own height (2026-12-27, "demasiado
-            color"); the advice below takes the card's spare height. */}
+            it comes from. */}
         <Link
           href="/calidad-del-aire"
           className="block transition-[filter] hover:brightness-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-stone-900/15"
@@ -46,13 +48,15 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
           <AirNowHeader subject={subject} freshness={freshness} stretch flush place="Zona Metropolitana de Monterrey" />
           <span className="sr-only">Ver el mapa</span>
         </Link>
-        {/* The map's scale (2026-12-27), its dot on the level, then
-            Población general and the sensitive groups, at their
-            own spacing; the spare height beside the banner goes above the
-            link to the map, pinned at the bottom. */}
+        {/* The map's scale, its dot on the level. */}
         <div className="px-6 pb-5 pt-6">
           <ScaleBar labels="ends" current={subject.pm25} />
         </div>
+      </div>
+      {/* Población general and the sensitive groups at their own spacing;
+          the spare height goes above the link to the map, pinned at the
+          bottom. */}
+      <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
         <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
         <SensitiveGroups info={quality} />
         <div className="flex-1" />
