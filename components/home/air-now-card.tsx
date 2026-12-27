@@ -8,50 +8,41 @@ import { AirNowHeader, RecRow, groupByAdvice } from "@/components/mapa/station-c
 import { toFreshness } from "@/components/mapa/lib";
 import type { SelectedSensor } from "@/components/mapa/types";
 
-// The homepage's live card, at the top of the page (replaced the ticker
-// 2026-11-03). In order of importance:
-// the air right now (the map sidebar's level card, AirNowHeader, same station
-// rule, pickDefaultSensor), the health advice (Población general shown, the
-// sensitive groups one tap away in the same card, the official text as on the
-// map). The level card itself opens the map. `subject` is null when no reading
-// is live anywhere: the card is hidden rather than shown empty.
+// The homepage's live card, left of the banner (2026-12-27; it sat above the
+// hero in two cards from 2026-11-03). One card, in order of importance: the
+// air right now (the map sidebar's level card, AirNowHeader, flush inside;
+// same station rule, pickDefaultSensor), then the health advice (Población
+// general shown, the sensitive groups one tap away, the official text as on
+// the map). The level opens the map. `subject` is null when no reading is
+// live anywhere: the card is hidden rather than shown empty (page.tsx then
+// gives the banner the full width).
 export default function AirNowCard({ subject }: { subject: SelectedSensor | null }) {
   // The reading's age needs the visitor's clock: null until mounted, then
   // re-read every minute, as on the map.
   const [now, setNow] = useState<number | null>(null);
   const [groupsOpen, setGroupsOpen] = useState(false);
-  // Whether anything in the advice card is open (the sensitive groups or a
-  // "Ver más" norm box): read off the card's own aria-expanded buttons, so
-  // every toggle inside counts without threading state through RecRow.
-  const adviceRef = useRef<HTMLDivElement>(null);
+  // Whether anything in the card is open (the sensitive groups or a "Ver más"
+  // norm box): read off the card's own aria-expanded buttons, so every toggle
+  // inside counts without threading state through RecRow.
+  const cardRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
-    const el = adviceRef.current;
+    const el = cardRef.current;
     if (!el) return;
     const read = () => setExpanded(el.querySelector('[aria-expanded="true"]') !== null);
     const mo = new MutationObserver(read);
     mo.observe(el, { subtree: true, attributes: true, attributeFilter: ["aria-expanded"] });
     return () => mo.disconnect();
   }, []);
-  // The advice card's height with nothing open, tracked while closed, so the
-  // level card can hold it while something is open.
-  const [closedHeight, setClosedHeight] = useState<number | null>(null);
+  // The level block's height at rest (stretched to the banner's height on
+  // desktop), held while something below it is open, so the level doesn't
+  // shrink back when the card grows.
+  const levelRef = useRef<HTMLAnchorElement>(null);
+  const [levelHeight, setLevelHeight] = useState<number | null>(null);
   useEffect(() => {
-    const el = adviceRef.current;
+    const el = levelRef.current;
     if (!el || expanded) return;
-    const ro = new ResizeObserver(() => setClosedHeight(el.offsetHeight));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [expanded]);
-  // Población general's own height at rest (stretched to match the level
-  // card), held while something below it is open, so the top doesn't shrink
-  // when the sensitive groups or a "Ver más" open (2026-11-12).
-  const topRef = useRef<HTMLDivElement>(null);
-  const [topHeight, setTopHeight] = useState<number | null>(null);
-  useEffect(() => {
-    const el = topRef.current;
-    if (!el || expanded) return;
-    const ro = new ResizeObserver(() => setTopHeight(el.offsetHeight));
+    const ro = new ResizeObserver(() => setLevelHeight(el.offsetHeight));
     ro.observe(el);
     return () => ro.disconnect();
   }, [expanded]);
@@ -68,40 +59,21 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
   const freshness = toFreshness(subject, null, now);
 
   return (
-    // At the top of the page, above the hero (option B of the fit mockups,
-    // 2026-11-03, its title removed the same day): the two pieces on the hero's own two
-    // columns and gap, so they line up with the headline and the photo below.
-    // Same height at rest; opening the sensitive groups or a "Ver más" grows
-    // the advice card only, the level card holding its closed height (stretched it turned into
-    // a tall orange slab; at its own height it shrank).
-    <section aria-label="Calidad del aire ahora" className="mx-auto w-full max-w-7xl px-6 pt-8 lg:px-8">
-      <div className={`grid gap-4 lg:grid-cols-2 lg:gap-12 ${expanded ? "items-start" : "items-stretch"}`}>
-        {/* The level card opens the map (2026-11-03, in place of a "Ver el
-            mapa" link): the reading leads to where it comes from. */}
+    <section aria-label="Calidad del aire ahora" className="h-full">
+      <div ref={cardRef} className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        {/* The level opens the map (2026-11-03): the reading leads to where
+            it comes from. It takes the card's spare height on desktop. */}
         <Link
+          ref={levelRef}
           href="/calidad-del-aire"
-          // Desktop only (lg:): stacked on a phone, the cards don't sit side by side.
-          style={expanded && closedHeight ? ({ "--closed-h": `${closedHeight}px` } as React.CSSProperties) : undefined}
-          className={`block h-full rounded-xl transition-[filter] ${expanded && closedHeight ? "lg:h-[var(--closed-h)]" : ""} hover:brightness-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15 focus-visible:ring-offset-2`}
+          style={expanded && levelHeight ? { minHeight: levelHeight } : undefined}
+          className="block flex-1 transition-[filter] hover:brightness-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-stone-900/15"
         >
-          <AirNowHeader subject={subject} freshness={freshness} stretch place="Zona Metropolitana de Monterrey" />
+          <AirNowHeader subject={subject} freshness={freshness} stretch flush place="Zona Metropolitana de Monterrey" />
           <span className="sr-only">Ver el mapa</span>
         </Link>
-        <div>
-          {/* Fills the row's height at rest, so both cards match whichever is
-              taller; the extra space goes around Población general, the
-              groups row staying at the bottom. */}
-          <div ref={adviceRef} className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
-            <div
-              ref={topRef}
-              className="flex flex-1 flex-col justify-center"
-              style={expanded && topHeight ? { minHeight: topHeight } : undefined}
-            >
-              <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
-            </div>
-            <SensitiveGroups info={quality} open={groupsOpen} onToggle={() => setGroupsOpen((v) => !v)} />
-          </div>
-        </div>
+        <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
+        <SensitiveGroups info={quality} open={groupsOpen} onToggle={() => setGroupsOpen((v) => !v)} />
       </div>
     </section>
   );
