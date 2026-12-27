@@ -50,7 +50,7 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
             Población general and the sensitive groups, at their
             own spacing; the spare height beside the banner goes above the
             link to the map, pinned at the bottom. */}
-        <div className="px-6 pb-1 pt-5">
+        <div className="px-6 pb-5 pt-6">
           <ScaleBar labels="ends" current={subject.pm25} />
         </div>
         <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
