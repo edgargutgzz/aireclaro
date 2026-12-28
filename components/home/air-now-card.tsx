@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronRight, MapPin, UsersRound } from "lucide-react";
+import { ChevronDown, UsersRound } from "lucide-react";
 import { getQualityInfo, type QualityInfo } from "@/lib/air-quality";
 import { AirNowHeader, RecRow, groupByAdvice } from "@/components/mapa/station-card";
 import { toFreshness } from "@/components/mapa/lib";
@@ -53,21 +53,11 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
           <ScaleBar labels="ends" current={subject.pm25} />
         </div>
       </div>
-      {/* Población general and the sensitive groups at their own spacing;
-          the spare height goes above the link to the map, pinned at the
-          bottom. */}
+      {/* Población general and the sensitive groups (the link to the map
+          below them was removed for now, 2026-12-28). */}
       <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
         <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
         <SensitiveGroups info={quality} />
-        <div className="flex-1" />
-        <Link
-          href="/calidad-del-aire"
-          className="flex items-center gap-2.5 border-t border-stone-100 px-6 py-4 text-[15px] font-semibold text-neutral-900 transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-stone-900/15"
-        >
-          <MapPin aria-hidden="true" className="h-[18px] w-[18px] flex-shrink-0 text-[#226caf]" />
-          <span className="min-w-0 flex-1">Ver la calidad del aire por estación</span>
-          <ChevronRight aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-neutral-400" />
-        </Link>
       </div>
     </section>
   );
