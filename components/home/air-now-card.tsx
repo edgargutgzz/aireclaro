@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, MapPin, UsersRound } from "lucide-react";
+import { ChevronDown, ChevronRight, MapPin, UsersRound } from "lucide-react";
 import { getQualityInfo, type QualityInfo } from "@/lib/air-quality";
 import { AirNowHeader, RecRow, groupByAdvice } from "@/components/mapa/station-card";
 import { toFreshness } from "@/components/mapa/lib";
@@ -73,17 +73,44 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
   );
 }
 
-// The sensitive groups, listed open under Población general (2026-12-27,
-// option 4 of the mockups): one row per distinct advice (groupByAdvice),
-// exactly as the map sidebar lists them.
+// The sensitive groups behind one tap (2026-12-27: only Población general
+// shows at first); open, one row per distinct advice (groupByAdvice), as the
+// map sidebar lists them.
 function SensitiveGroups({ info }: { info: QualityInfo }) {
+  const [open, setOpen] = useState(false);
+  const bodyId = `home-grupos-${useId().replace(/:/g, "")}`;
+  const blocks = groupByAdvice(info);
+
   return (
-    <ul aria-label="Grupos sensibles">
-      {groupByAdvice(info).map(({ advice, groups, full }) => (
-        <li key={advice} className="border-t border-stone-100">
-          <RecRow icons={groups.map((g) => g.icon)} who={groups.map((g) => g.label)} advice={advice} info={info} full={full} />
-        </li>
-      ))}
-    </ul>
+    <div className="border-t border-stone-100">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={bodyId}
+        className="flex w-full items-center gap-3.5 px-[18px] py-3 text-left transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-stone-900/15"
+      >
+        <span aria-hidden="true" className="flex">
+          {blocks.flatMap((b) => b.groups).map((g, i) => (
+            <span
+              key={g.key}
+              className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-white ${i > 0 ? "-ml-2" : ""}`}
+              style={{ backgroundColor: `color-mix(in srgb, ${info.color} 14%, white)`, color: info.textColor }}
+            >
+              <g.icon className="h-3.5 w-3.5" />
+            </span>
+          ))}
+        </span>
+        <span className="min-w-0 flex-1 text-sm font-semibold text-neutral-900">Grupos sensibles</span>
+        <ChevronDown aria-hidden="true" className={`h-4 w-4 flex-shrink-0 text-neutral-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <ul id={bodyId} hidden={!open}>
+        {blocks.map(({ advice, groups, full }) => (
+          <li key={advice} className="border-t border-stone-100">
+            <RecRow icons={groups.map((g) => g.icon)} who={groups.map((g) => g.label)} advice={advice} info={info} full={full} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
