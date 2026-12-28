@@ -36,9 +36,11 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
   return (
     // Two cards (2026-12-27, "Tarjetas separadas" option A): the level with
     // the map's scale, then the advice. Each keeps its own height; white
-    // space below them beside the banner is fine (2026-12-28).
-    <section aria-label="Calidad del aire ahora" className="flex h-full flex-col gap-4">
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+    // space below them beside the banner is fine (2026-12-28). They read as
+    // two halves of one piece: 4 px apart, small corners where they meet
+    // (2026-12-28, "Conectar las tarjetas" option 2).
+    <section aria-label="Calidad del aire ahora" className="flex h-full flex-col gap-1">
+      <div className="overflow-hidden rounded-b-md rounded-t-2xl border border-stone-200 bg-white">
         {/* The level opens the map (2026-11-03): the reading leads to where
             it comes from. */}
         <Link
@@ -55,7 +57,7 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
       </div>
       {/* Población general and the sensitive groups (the link to the map
           below them was removed for now, 2026-12-28). */}
-      <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+      <div className="overflow-hidden rounded-b-2xl rounded-t-md border border-stone-200 bg-white">
         <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
         <SensitiveGroups info={quality} />
       </div>
