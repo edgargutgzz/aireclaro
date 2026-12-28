@@ -108,7 +108,7 @@ export default function Navbar() {
   const handleLinkClick = () => setIsOpen(false);
 
   return (
-    <header ref={headerRef} className="relative z-50 border-b border-stone-200 bg-stone-50">
+    <header ref={headerRef} className="relative z-50 bg-stone-50">
       <div
         className="h-header mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8"
         ref={menuRef}
