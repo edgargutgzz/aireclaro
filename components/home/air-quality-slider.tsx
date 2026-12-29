@@ -7,7 +7,7 @@ import Image from "next/image";
 // photos), with next/image in place of <img> so the photos ship resized.
 
 // The banner's 7 of 12 columns from lg (2026-12-27), full width below.
-const SIZES = "(min-width: 1280px) 1216px, 100vw";
+const SIZES = "(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw";
 
 // On phones the box is narrower than the 16:9 photos (on desktop it is wider,
 // so they crop top and bottom instead), so they're cropped near the left

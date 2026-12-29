@@ -75,23 +75,23 @@ export default async function Home() {
   const airNow = await getAirNow().catch(() => null);
   const hasAir = airNow !== null && getQualityInfo(airNow.pm25) !== null;
   return (
-    // The live card and the latest Reel side by side from lg (2026-12-28),
-    // the air card keeps its 5 of 12 columns and the Reel is 400 px wide in the rest,
-    // white space after it is fine (video only; the 1080 px file stays sharp at 2x), each at its own height; the hero below,
-    // full width. Stacked on a phone: air, Reel, hero. Without a live
-    // reading the Reel stands alone (400 px from lg). Ends like every page (pb-24
-    // lg:pb-32 before the footer).
+    // Two columns from lg (2026-12-28): the air card with the latest Reel
+    // under it (5 of 12 columns), the hero on the right at its own height;
+    // white space under it is fine. Stacked on a phone: air, Reel, hero.
+    // Ends like every page (pb-24 lg:pb-32 before the footer).
     <div className="flex min-h-below-header flex-col">
       <JsonLd data={websiteSchema} />
       <LiveRefresh />
       <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-8 lg:px-8 lg:pb-32">
         <div className={`grid grid-cols-1 gap-6 lg:items-start lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
-          <AirNowCard subject={airNow} />
-          <div className="lg:max-w-[400px]">
+          {/* The air card's section is h-full; the wrapper div keeps it at
+              its own height so it doesn't squeeze the Reel. */}
+          <div className="flex flex-col gap-6 lg:gap-8">
+            <div>
+              <AirNowCard subject={airNow} />
+            </div>
             <ReelCard />
           </div>
-        </div>
-        <div className="mt-6 lg:mt-8">
           {/* The hero, toned down 2026-11-04: one white card, the photo
               bleeding to its edges (the card clips its corners), the title
               and paragraph under it. On desktop the photo takes the card's
