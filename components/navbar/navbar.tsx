@@ -108,9 +108,9 @@ export default function Navbar() {
   const handleLinkClick = () => setIsOpen(false);
 
   return (
-    // White bar with a soft shadow under it, set apart from the stone-50 page
-    // without a line.
-    <header ref={headerRef} className="relative z-50 bg-white shadow-[0_1px_3px_rgba(28,25,23,0.07)]">
+    // White bar, set apart from the stone-50 page by color alone (no line,
+    // no shadow).
+    <header ref={headerRef} className="relative z-50 bg-white">
       <div
         className="h-header mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8"
         ref={menuRef}
