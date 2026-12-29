@@ -97,13 +97,16 @@ export default async function Home() {
             <ReelCard />
           </div>
           <div className="flex flex-col gap-6 lg:gap-8">
-            {/* The hero, toned down 2026-11-04: one white card, the photo
-                bleeding to its edges (the card clips its corners), the title
-                and paragraph under it. On desktop the photo takes the card's
-                spare height. The paragraph is measured in ch. */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
-              <AirQualitySlider />
-              <div className="flex flex-col gap-5 px-5 py-6 sm:gap-4 sm:p-6 lg:p-8">
+            {/* The hero: the photo in its own rounded card, overlapping the
+                stone-50 text card tucked under it, the same stacking as the
+                air card's level and advice (user 2026-12-29). The text
+                card's top padding adds back the 12px overlap. The paragraph
+                is measured in ch. */}
+            <div className="flex flex-col">
+              <div className="relative z-10 flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
+                <AirQualitySlider />
+              </div>
+              <div className="-mt-3 flex flex-col gap-5 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-5 pb-6 pt-9 sm:gap-4 sm:px-6 sm:pb-6 sm:pt-9 lg:px-8 lg:pb-8 lg:pt-11">
                 <h1 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-3xl">
                   Trabajamos por una mejor{" "}
                   <span className="text-[#226caf]">calidad del aire.</span>
@@ -115,14 +118,13 @@ export default async function Home() {
                 </p>
               </div>
             </div>
-            {/* The featured report fills the space under the hero on desktop,
-                in the library's horizontal format; a phone already scrolls
-                through enough. The columns stretch to one height and the
-                card takes the spare height, so both columns end level (no
-                blank under them, user 2026-12-28). */}
+            {/* The featured report under the hero on desktop, in the
+                library's horizontal card at its own size (user 2026-12-29:
+                a blank under it is fine); a phone already scrolls through
+                enough. */}
             {informe && (
-              <div className="hidden lg:grid lg:flex-1 [&>div]:h-full">
-                <PublicacionDestacada publicacion={informe} sizes="(min-width: 1024px) 1040px, 100vw" />
+              <div className="hidden lg:block">
+                <PublicacionDestacada publicacion={informe} />
               </div>
             )}
           </div>

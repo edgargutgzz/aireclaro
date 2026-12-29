@@ -89,17 +89,7 @@ export function PublicacionRow({ publicacion: p }: { publicacion: Publicacion })
 // a column's author last) so the library has one pattern. The title is the
 // link, stretched over the whole card (an ::after layer). Sharing is on the
 // item's page.
-// `sizes`: the home page stretches the card to its column's height, so the
-// cover is cropped tall and needs a wider file than the library's.
-export function PublicacionDestacada({
-  publicacion: p,
-  priority = false,
-  sizes = "(min-width: 1024px) 380px, (min-width: 640px) 40vw, 100vw",
-}: {
-  publicacion: Publicacion;
-  priority?: boolean;
-  sizes?: string;
-}) {
+export function PublicacionDestacada({ publicacion: p, priority = false }: { publicacion: Publicacion; priority?: boolean }) {
   return (
     <div className="group relative grid overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <Image
@@ -107,7 +97,7 @@ export function PublicacionDestacada({
         alt=""
         width={640}
         height={360}
-        sizes={sizes}
+        sizes="(min-width: 1024px) 380px, (min-width: 640px) 40vw, 100vw"
         preload={priority}
         className={`aspect-video h-full w-full object-cover ${p.tipo === "infografia" ? "object-top" : ""}`}
       />
