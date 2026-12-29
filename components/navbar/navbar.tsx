@@ -108,8 +108,9 @@ export default function Navbar() {
   const handleLinkClick = () => setIsOpen(false);
 
   return (
-    // Same stone-50 as the page, set apart by a soft shadow under it (no line).
-    <header ref={headerRef} className="relative z-50 bg-stone-50 shadow-[0_1px_3px_rgba(28,25,23,0.07)]">
+    // Same stone-50 as the page, set apart by the footer's line
+    // (border-stone-200), here along the bottom.
+    <header ref={headerRef} className="relative z-50 border-b border-stone-200 bg-stone-50">
       <div
         className="h-header mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8"
         ref={menuRef}
