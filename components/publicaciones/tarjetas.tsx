@@ -98,6 +98,7 @@ export function TarjetaHorizontal({
   pie,
   priority = false,
   tituloChico = false,
+  fotoMitad = false,
 }: {
   href: string;
   image: string;
@@ -108,9 +109,10 @@ export function TarjetaHorizontal({
   pie?: React.ReactNode;
   priority?: boolean;
   tituloChico?: boolean;
+  fotoMitad?: boolean;
 }) {
   return (
-    <div className="group relative grid overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <div className={`group relative grid overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15 ${fotoMitad ? "sm:grid-cols-2" : "sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"}`}>
       <Image
         src={image}
         alt=""
@@ -124,7 +126,9 @@ export function TarjetaHorizontal({
         {contexto}
         <p className={`${contexto ? "mt-1.5" : ""} text-xl font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600 ${tituloChico ? "" : "sm:text-2xl"}`}>
           <Link href={href} className="focus-visible:outline-none after:absolute after:inset-0 after:content-['']">
-            {title}
+            {/* A year range never breaks at its hyphen ("2025-" / "2026"):
+                a non-breaking hyphen between digits. */}
+            {title.replace(/(\d)-(\d)/g, "$1\u2011$2")}
           </Link>
         </p>
         {summary && <p className="mt-3 text-sm leading-relaxed text-neutral-600">{summary}</p>}
@@ -137,9 +141,9 @@ export function TarjetaHorizontal({
 // A library's featured item: wider than the rows, its full summary showing.
 // It reads like a row (the same context line, title, and a column's author
 // last) so the library has one pattern. Sharing is on the item's page.
-// `compacta` (the home page, 2026-12-29): no type · year line and a 20 px
-// title, so a long title keeps to two lines and the card stays short enough
-// for its 16:9 cover to show almost uncropped.
+// `compacta` (the home page, 2026-12-29): no type · year line, a 20 px
+// title, and the photo taking half the card (a bigger cover; the short
+// title keeps the card low enough that it's barely cropped).
 export function PublicacionDestacada({
   publicacion: p,
   priority = false,
@@ -160,6 +164,7 @@ export function PublicacionDestacada({
       pie={p.tipo === "columna" ? <p className="mt-3 text-sm font-medium text-neutral-700">{p.author}</p> : undefined}
       priority={priority}
       tituloChico={compacta}
+      fotoMitad={compacta}
     />
   );
 }
