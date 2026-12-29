@@ -101,7 +101,7 @@ export function TarjetaHorizontal({
   href: string;
   image: string;
   imageClass?: string;
-  contexto: React.ReactNode;
+  contexto?: React.ReactNode;
   title: string;
   summary?: string;
   pie?: React.ReactNode;
@@ -120,7 +120,7 @@ export function TarjetaHorizontal({
       />
       <div className="flex flex-col justify-center p-5 sm:p-6">
         {contexto}
-        <p className="mt-1.5 text-xl font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600 sm:text-2xl">
+        <p className={`${contexto ? "mt-1.5" : ""} text-xl font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600 sm:text-2xl`}>
           <Link href={href} className="focus-visible:outline-none after:absolute after:inset-0 after:content-['']">
             {title}
           </Link>
@@ -135,13 +135,22 @@ export function TarjetaHorizontal({
 // A library's featured item: wider than the rows, its full summary showing.
 // It reads like a row (the same context line, title, and a column's author
 // last) so the library has one pattern. Sharing is on the item's page.
-export function PublicacionDestacada({ publicacion: p, priority = false }: { publicacion: Publicacion; priority?: boolean }) {
+// `sinContexto`: no type · year line (the home page, 2026-12-29).
+export function PublicacionDestacada({
+  publicacion: p,
+  priority = false,
+  sinContexto = false,
+}: {
+  publicacion: Publicacion;
+  priority?: boolean;
+  sinContexto?: boolean;
+}) {
   return (
     <TarjetaHorizontal
       href={`/publicaciones/${p.slug}`}
       image={p.image}
       imageClass={p.tipo === "infografia" ? "object-top" : ""}
-      contexto={<Contexto p={p} />}
+      contexto={sinContexto ? undefined : <Contexto p={p} />}
       title={p.title}
       summary={p.summary}
       pie={p.tipo === "columna" ? <p className="mt-3 text-sm font-medium text-neutral-700">{p.author}</p> : undefined}
