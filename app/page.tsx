@@ -6,7 +6,7 @@ import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
 import { INFORME_DESTACADO, publicaciones } from "@/app/publicaciones/data";
-import { PublicacionApilada, PublicacionDestacada } from "@/components/publicaciones/tarjetas";
+import { PublicacionApilada } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
 import PurpleAirSensors from "@/components/data/purple-air-sensors";
@@ -118,15 +118,12 @@ export default async function Home() {
                 </p>
               </div>
             </div>
-            {/* The featured report under the hero on desktop, in the
-                library's horizontal card at its own size (user 2026-12-29:
-                a blank under it is fine); a phone already scrolls through
-                enough. */}
+            {/* The featured report under the hero on desktop: its photo on
+                top, the text stacked under it like the hero (user
+                2026-12-29; a blank under it is fine). A phone already
+                scrolls through enough. */}
             {informe && (
-              <div className="hidden lg:flex lg:flex-col lg:gap-8">
-                <PublicacionDestacada publicacion={informe} />
-                {/* Second version for comparison (user 2026-12-29): photo on
-                    top, text under it, stacked like the hero. */}
+              <div className="hidden lg:block">
                 <PublicacionApilada publicacion={informe} />
               </div>
             )}
