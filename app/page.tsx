@@ -4,6 +4,7 @@ import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, sectionCard } from "@/lib/metadat
 import { SITE_URL } from "@/lib/site";
 import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
+import ReelCard from "@/components/home/reel-card";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
 import PurpleAirSensors from "@/components/data/purple-air-sensors";
@@ -74,17 +75,20 @@ export default async function Home() {
   const airNow = await getAirNow().catch(() => null);
   const hasAir = airNow !== null && getQualityInfo(airNow.pm25) !== null;
   return (
-    // The live card and the hero side by side from lg (2026-12-27): the air
-    // card left (5 of 12 columns), the banner right, both the row's height.
-    // Stacked on a phone, the air card first. Without a live reading the
-    // banner takes the full width. Ends like every page (pb-24 lg:pb-32
-    // before the footer).
+    // The live card and the latest Reel side by side from lg (2026-12-28),
+    // the air card 5 of 12 columns, each at its own height; the hero below,
+    // full width. Stacked on a phone: air, Reel, hero. Without a live
+    // reading the Reel takes the full width. Ends like every page (pb-24
+    // lg:pb-32 before the footer).
     <div className="flex min-h-below-header flex-col">
       <JsonLd data={websiteSchema} />
       <LiveRefresh />
       <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-8 lg:px-8 lg:pb-32">
-        <div className={`grid grid-cols-1 gap-6 lg:items-stretch lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
+        <div className={`grid grid-cols-1 gap-6 lg:items-start lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
           <AirNowCard subject={airNow} />
+          <ReelCard />
+        </div>
+        <div className="mt-6 lg:mt-8">
           {/* The hero, toned down 2026-11-04: one white card, the photo
               bleeding to its edges (the card clips its corners), the title
               and paragraph under it. On desktop the photo takes the card's
