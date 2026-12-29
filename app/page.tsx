@@ -5,6 +5,9 @@ import { SITE_URL } from "@/lib/site";
 import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
+import Link from "next/link";
+import { publicaciones } from "@/app/publicaciones/data";
+import { PublicacionCard } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
 import PurpleAirSensors from "@/components/data/purple-air-sensors";
@@ -76,8 +79,8 @@ export default async function Home() {
   const hasAir = airNow !== null && getQualityInfo(airNow.pm25) !== null;
   return (
     // Two columns from lg (2026-12-28): the air card with the latest Reel
-    // under it (5 of 12 columns), the hero on the right at its own height;
-    // white space under it is fine. Stacked on a phone: air, Reel, hero.
+    // under it (5 of 12 columns), the hero on the right with the two newest
+    // publications under it (desktop only). Stacked on a phone: air, Reel, hero.
     // Ends like every page (pb-24 lg:pb-32 before the footer).
     <div className="flex min-h-below-header flex-col">
       <JsonLd data={websiteSchema} />
@@ -92,23 +95,38 @@ export default async function Home() {
             </div>
             <ReelCard />
           </div>
-          {/* The hero, toned down 2026-11-04: one white card, the photo
-              bleeding to its edges (the card clips its corners), the title
-              and paragraph under it. On desktop the photo takes the card's
-              spare height. The paragraph is measured in ch. */}
-          <div className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
-            <AirQualitySlider />
-            <div className="flex flex-col gap-5 px-5 py-6 sm:gap-4 sm:p-6 lg:p-8">
-              <h1 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-3xl">
-                Trabajamos por una mejor{" "}
-                <span className="text-[#226caf]">calidad del aire.</span>
-              </h1>
-              <p className="max-w-[60ch] text-base leading-relaxed text-neutral-700">
-                Somos una organización de la sociedad civil dedicada a generar
-                esfuerzos colaborativos y fundamento técnico para mejorar la calidad
-                del aire en la Zona Metropolitana de Monterrey.
-              </p>
+          <div className="flex flex-col gap-6 lg:gap-8">
+            {/* The hero, toned down 2026-11-04: one white card, the photo
+                bleeding to its edges (the card clips its corners), the title
+                and paragraph under it. On desktop the photo takes the card's
+                spare height. The paragraph is measured in ch. */}
+            <div className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
+              <AirQualitySlider />
+              <div className="flex flex-col gap-5 px-5 py-6 sm:gap-4 sm:p-6 lg:p-8">
+                <h1 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-3xl">
+                  Trabajamos por una mejor{" "}
+                  <span className="text-[#226caf]">calidad del aire.</span>
+                </h1>
+                <p className="max-w-[60ch] text-base leading-relaxed text-neutral-700">
+                  Somos una organización de la sociedad civil dedicada a generar
+                  esfuerzos colaborativos y fundamento técnico para mejorar la calidad
+                  del aire en la Zona Metropolitana de Monterrey.
+                </p>
+              </div>
             </div>
+            {/* The two newest publications fill the space under the hero on
+                desktop (2026-12-28); a phone already scrolls through enough. */}
+            <section aria-labelledby="home-publicaciones" className="hidden lg:block">
+              <div className="mb-4 flex items-baseline justify-between">
+                <h2 id="home-publicaciones" className="text-lg font-semibold text-neutral-900">Publicaciones recientes</h2>
+                <Link href="/publicaciones" className="text-sm font-semibold text-[#226caf] hover:underline">Ver todas</Link>
+              </div>
+              <div className="grid grid-cols-2 gap-6">
+                {publicaciones.slice(0, 2).map((p) => (
+                  <PublicacionCard key={p.slug} publicacion={p} />
+                ))}
+              </div>
+            </section>
           </div>
         </div>
       </div>
