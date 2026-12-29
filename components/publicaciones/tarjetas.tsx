@@ -135,15 +135,18 @@ export function TarjetaHorizontal({
 // A library's featured item: wider than the rows, its full summary showing.
 // It reads like a row (the same context line, title, and a column's author
 // last) so the library has one pattern. Sharing is on the item's page.
-// `sinContexto`: no type · year line (the home page, 2026-12-29).
+// `sinContexto`: no type · year line; `resumen`: a shorter summary in place
+// of the item's own (both the home page, 2026-12-29).
 export function PublicacionDestacada({
   publicacion: p,
   priority = false,
   sinContexto = false,
+  resumen,
 }: {
   publicacion: Publicacion;
   priority?: boolean;
   sinContexto?: boolean;
+  resumen?: string;
 }) {
   return (
     <TarjetaHorizontal
@@ -152,7 +155,7 @@ export function PublicacionDestacada({
       imageClass={p.tipo === "infografia" ? "object-top" : ""}
       contexto={sinContexto ? undefined : <Contexto p={p} />}
       title={p.title}
-      summary={p.summary}
+      summary={resumen ?? p.summary}
       pie={p.tipo === "columna" ? <p className="mt-3 text-sm font-medium text-neutral-700">{p.author}</p> : undefined}
       priority={priority}
     />
