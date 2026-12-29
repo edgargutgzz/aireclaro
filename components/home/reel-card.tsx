@@ -8,8 +8,7 @@ import { useEffect, useRef } from "react";
 const REEL = {
   src: "/reels/anillo-pm10-2025.mp4",
   poster: "/reels/anillo-pm10-2025.jpg",
-  title: "¿Cómo cambia la calidad del aire durante el año?",
-  text: "Cada línea es un día de 2025 en la Zona Metropolitana de Monterrey; en rojo, los días con PM10 sobre la norma.",
+  title: "¿Cómo cambia la calidad del aire durante el año?", // the video's label for screen readers
 };
 
 export default function ReelCard() {
@@ -32,11 +31,9 @@ export default function ReelCard() {
     return () => io.disconnect();
   }, []);
 
+  // Only the video: it carries its own title (2026-12-28).
   return (
-    <section
-      aria-label="Nuestro último reel"
-      className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white sm:flex-row"
-    >
+    <section aria-label="Nuestro último reel" className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
       <video
         ref={ref}
         src={REEL.src}
@@ -47,13 +44,8 @@ export default function ReelCard() {
         controls
         preload="metadata"
         aria-label={REEL.title}
-        className="block aspect-[9/16] w-full flex-shrink-0 border-b border-stone-100 bg-white object-cover sm:w-[240px] sm:border-b-0 sm:border-r"
+        className="block aspect-[9/16] w-full bg-white object-cover"
       />
-      <div className="flex flex-col justify-center gap-3 px-5 py-6 sm:p-6 lg:p-8">
-        <span className="text-xs font-medium uppercase tracking-wide text-neutral-500">Nuestro último reel</span>
-        <h2 className="text-xl font-extrabold leading-tight tracking-tight text-neutral-900 md:text-2xl">{REEL.title}</h2>
-        <p className="max-w-[55ch] text-base leading-relaxed text-neutral-700">{REEL.text}</p>
-      </div>
     </section>
   );
 }

@@ -76,7 +76,7 @@ export default async function Home() {
   const hasAir = airNow !== null && getQualityInfo(airNow.pm25) !== null;
   return (
     // The live card and the latest Reel side by side from lg (2026-12-28),
-    // the air card 5 of 12 columns, each at its own height; the hero below,
+    // the Reel a 280 px column (video only), each at its own height; the hero below,
     // full width. Stacked on a phone: air, Reel, hero. Without a live
     // reading the Reel takes the full width. Ends like every page (pb-24
     // lg:pb-32 before the footer).
@@ -84,7 +84,7 @@ export default async function Home() {
       <JsonLd data={websiteSchema} />
       <LiveRefresh />
       <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-8 lg:px-8 lg:pb-32">
-        <div className={`grid grid-cols-1 gap-6 lg:items-start lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
+        <div className={`grid grid-cols-1 gap-6 lg:items-start lg:gap-8 ${hasAir ? "lg:grid-cols-[minmax(0,1fr)_280px]" : "lg:grid-cols-[280px]"}`}>
           <AirNowCard subject={airNow} />
           <ReelCard />
         </div>
