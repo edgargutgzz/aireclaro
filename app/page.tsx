@@ -98,7 +98,7 @@ export default async function Home() {
               spare height. The paragraph is measured in ch. */}
           <div className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
             <AirQualitySlider />
-            <div className="flex flex-col gap-4 px-5 py-6 sm:p-6 lg:p-8">
+            <div className="flex flex-col gap-5 px-5 py-6 sm:gap-4 sm:p-6 lg:p-8">
               <h1 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-3xl">
                 Trabajamos por una mejor{" "}
                 <span className="text-[#226caf]">calidad del aire.</span>
