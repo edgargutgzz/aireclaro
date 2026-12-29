@@ -20,9 +20,7 @@ function ItemLink({ p, className, children }: { p: Publicacion; className: strin
   );
 }
 
-// `fill`: the cover grows to take the card's spare height (the home page
-// stretches the cards to end level with the column beside them).
-export function PublicacionCard({ publicacion: p, priority = false, fill = false }: { publicacion: Publicacion; priority?: boolean; fill?: boolean }) {
+export function PublicacionCard({ publicacion: p, priority = false }: { publicacion: Publicacion; priority?: boolean }) {
   return (
     <ItemLink
       p={p}
@@ -35,9 +33,9 @@ export function PublicacionCard({ publicacion: p, priority = false, fill = false
         height={360}
         sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 100vw"
         preload={priority}
-        className={`w-full object-cover ${fill ? "min-h-[160px] flex-1" : "aspect-video"} ${p.tipo === "infografia" ? "object-top" : ""}`}
+        className={`aspect-video w-full object-cover ${p.tipo === "infografia" ? "object-top" : ""}`}
       />
-      <div className={`flex flex-col p-4 ${fill ? "" : "flex-1"}`}>
+      <div className="flex flex-1 flex-col p-4">
         <Contexto p={p} />
         <p className="mt-1.5 text-lg font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600">{p.title}</p>
         {p.tipo === "columna" && <p className="mt-auto truncate pt-3 text-sm font-medium text-neutral-700">{p.author}</p>}
@@ -91,7 +89,17 @@ export function PublicacionRow({ publicacion: p }: { publicacion: Publicacion })
 // a column's author last) so the library has one pattern. The title is the
 // link, stretched over the whole card (an ::after layer). Sharing is on the
 // item's page.
-export function PublicacionDestacada({ publicacion: p, priority = false }: { publicacion: Publicacion; priority?: boolean }) {
+// `sizes`: the home page stretches the card to its column's height, so the
+// cover is cropped tall and needs a wider file than the library's.
+export function PublicacionDestacada({
+  publicacion: p,
+  priority = false,
+  sizes = "(min-width: 1024px) 380px, (min-width: 640px) 40vw, 100vw",
+}: {
+  publicacion: Publicacion;
+  priority?: boolean;
+  sizes?: string;
+}) {
   return (
     <div className="group relative grid overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <Image
@@ -99,7 +107,7 @@ export function PublicacionDestacada({ publicacion: p, priority = false }: { pub
         alt=""
         width={640}
         height={360}
-        sizes="(min-width: 1024px) 380px, (min-width: 640px) 40vw, 100vw"
+        sizes={sizes}
         preload={priority}
         className={`aspect-video h-full w-full object-cover ${p.tipo === "infografia" ? "object-top" : ""}`}
       />

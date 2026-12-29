@@ -5,9 +5,8 @@ import { SITE_URL } from "@/lib/site";
 import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
-import Link from "next/link";
-import { publicaciones } from "@/app/publicaciones/data";
-import { PublicacionCard } from "@/components/publicaciones/tarjetas";
+import { INFORME_DESTACADO, publicaciones } from "@/app/publicaciones/data";
+import { PublicacionDestacada } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
 import PurpleAirSensors from "@/components/data/purple-air-sensors";
@@ -17,6 +16,8 @@ import SimaData from "@/components/data/sima-data";
 import { fetchWithFallback } from "@/utils/fetch";
 import { buildSelection, pickDefaultSensor } from "@/components/mapa/lib";
 import type { Data, Sensor } from "@/components/mapa/types";
+
+const informe = publicaciones.find((p) => p.slug === INFORME_DESTACADO);
 
 // The live card reads the map's own cached feeds (components/data/cache.ts);
 // the page re-renders at most every 5 minutes, and LiveRefresh keeps an open
@@ -114,22 +115,16 @@ export default async function Home() {
                 </p>
               </div>
             </div>
-            {/* The two newest publications fill the space under the hero on
-                desktop (2026-12-28); a phone already scrolls through enough.
-                The columns stretch to one height and the covers take the
-                spare height, so both columns end level (no blank under
-                them, user 2026-12-28). */}
-            <section aria-labelledby="home-publicaciones" className="hidden lg:flex lg:flex-1 lg:flex-col">
-              <div className="mb-4 flex items-baseline justify-between">
-                <h2 id="home-publicaciones" className="text-lg font-semibold text-neutral-900">Publicaciones recientes</h2>
-                <Link href="/publicaciones" className="text-sm font-semibold text-[#226caf] hover:underline">Ver todas</Link>
+            {/* The featured report fills the space under the hero on desktop,
+                in the library's horizontal format; a phone already scrolls
+                through enough. The columns stretch to one height and the
+                card takes the spare height, so both columns end level (no
+                blank under them, user 2026-12-28). */}
+            {informe && (
+              <div className="hidden lg:grid lg:flex-1 [&>div]:h-full">
+                <PublicacionDestacada publicacion={informe} sizes="(min-width: 1024px) 1040px, 100vw" />
               </div>
-              <div className="grid flex-1 grid-cols-2 gap-6">
-                {publicaciones.slice(0, 2).map((p) => (
-                  <PublicacionCard key={p.slug} publicacion={p} fill />
-                ))}
-              </div>
-            </section>
+            )}
           </div>
         </div>
       </div>
