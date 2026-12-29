@@ -102,12 +102,12 @@ export default async function Home() {
           </div>
           <div className="flex flex-col gap-6 lg:gap-8">
             {/* The library's featured items (report, infographic; user
-                2026-12-29), above the hero on desktop, in
-                the library's horizontal card. A blank under the column is
-                fine; a phone already scrolls through enough. Equal rows
+                2026-12-29), above the hero, in the library's horizontal
+                card (photo above the text on a phone, shown there too since
+                2026-12-29). A blank under the column is fine. Equal rows
                 (auto-rows-fr): each card's height follows its text, so a
                 shorter summary would get a shorter photo. */}
-            <div className="hidden lg:grid lg:auto-rows-fr lg:gap-8">
+            <div className="grid gap-6 lg:auto-rows-fr lg:gap-8">
               {destacadas.map((p) => (
                 <PublicacionDestacada key={p.slug} publicacion={p} sinContexto />
               ))}
