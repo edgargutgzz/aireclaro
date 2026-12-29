@@ -110,7 +110,9 @@ export default function Navbar() {
   return (
     <header ref={headerRef} className="relative z-50 bg-stone-50">
       <div
-        className="h-header mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8"
+        // A hairline under the bar, only as wide as the content (logo to the
+        // last link), not edge to edge.
+        className="h-header relative mx-auto flex max-w-7xl items-center justify-between px-6 after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-stone-200 lg:px-8 lg:after:inset-x-8"
         ref={menuRef}
       >
         {/* Logo */}
