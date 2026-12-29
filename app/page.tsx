@@ -109,7 +109,7 @@ export default async function Home() {
                 shorter summary would get a shorter photo. */}
             <div className="grid gap-6 lg:auto-rows-fr lg:gap-8">
               {destacadas.map((p) => (
-                <PublicacionDestacada key={p.slug} publicacion={p} sinContexto />
+                <PublicacionDestacada key={p.slug} publicacion={p} compacta />
               ))}
             </div>
             {/* The hero: the photo in its own rounded card, overlapping the

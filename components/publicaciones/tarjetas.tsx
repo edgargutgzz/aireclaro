@@ -97,6 +97,7 @@ export function TarjetaHorizontal({
   summary,
   pie,
   priority = false,
+  tituloChico = false,
 }: {
   href: string;
   image: string;
@@ -106,6 +107,7 @@ export function TarjetaHorizontal({
   summary?: string;
   pie?: React.ReactNode;
   priority?: boolean;
+  tituloChico?: boolean;
 }) {
   return (
     <div className="group relative grid overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
@@ -120,7 +122,7 @@ export function TarjetaHorizontal({
       />
       <div className="flex flex-col justify-center p-5 sm:p-6">
         {contexto}
-        <p className={`${contexto ? "mt-1.5" : ""} text-xl font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600 sm:text-2xl`}>
+        <p className={`${contexto ? "mt-1.5" : ""} text-xl font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600 ${tituloChico ? "" : "sm:text-2xl"}`}>
           <Link href={href} className="focus-visible:outline-none after:absolute after:inset-0 after:content-['']">
             {title}
           </Link>
@@ -135,26 +137,29 @@ export function TarjetaHorizontal({
 // A library's featured item: wider than the rows, its full summary showing.
 // It reads like a row (the same context line, title, and a column's author
 // last) so the library has one pattern. Sharing is on the item's page.
-// `sinContexto`: no type · year line (the home page, 2026-12-29).
+// `compacta` (the home page, 2026-12-29): no type · year line and a 20 px
+// title, so a long title keeps to two lines and the card stays short enough
+// for its 16:9 cover to show almost uncropped.
 export function PublicacionDestacada({
   publicacion: p,
   priority = false,
-  sinContexto = false,
+  compacta = false,
 }: {
   publicacion: Publicacion;
   priority?: boolean;
-  sinContexto?: boolean;
+  compacta?: boolean;
 }) {
   return (
     <TarjetaHorizontal
       href={`/publicaciones/${p.slug}`}
       image={p.image}
       imageClass={p.tipo === "infografia" ? "object-top" : ""}
-      contexto={sinContexto ? undefined : <Contexto p={p} />}
+      contexto={compacta ? undefined : <Contexto p={p} />}
       title={p.title}
       summary={p.summary}
       pie={p.tipo === "columna" ? <p className="mt-3 text-sm font-medium text-neutral-700">{p.author}</p> : undefined}
       priority={priority}
+      tituloChico={compacta}
     />
   );
 }
