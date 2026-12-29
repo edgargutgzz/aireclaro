@@ -6,7 +6,7 @@ import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
 import { INFORME_DESTACADO, publicaciones } from "@/app/publicaciones/data";
-import { PublicacionDestacada } from "@/components/publicaciones/tarjetas";
+import { PublicacionApilada, PublicacionDestacada } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
 import PurpleAirSensors from "@/components/data/purple-air-sensors";
@@ -123,8 +123,11 @@ export default async function Home() {
                 a blank under it is fine); a phone already scrolls through
                 enough. */}
             {informe && (
-              <div className="hidden lg:block">
+              <div className="hidden lg:flex lg:flex-col lg:gap-8">
                 <PublicacionDestacada publicacion={informe} />
+                {/* Second version for comparison (user 2026-12-29): photo on
+                    top, text under it, stacked like the hero. */}
+                <PublicacionApilada publicacion={informe} />
               </div>
             )}
           </div>

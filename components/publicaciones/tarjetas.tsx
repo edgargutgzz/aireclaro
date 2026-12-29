@@ -114,3 +114,33 @@ export function PublicacionDestacada({ publicacion: p, priority = false }: { pub
     </div>
   );
 }
+
+// The featured card stacked: the cover in its own rounded card over a
+// stone-50 text card tucked under it, the same stacking as the home page's
+// air card and hero (home, 2026-12-29).
+export function PublicacionApilada({ publicacion: p }: { publicacion: Publicacion }) {
+  return (
+    <div className="group relative flex flex-col rounded-2xl transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15">
+      <div className="relative z-10 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        <Image
+          src={p.image}
+          alt=""
+          width={640}
+          height={360}
+          sizes="(min-width: 1280px) 700px, (min-width: 1024px) 58vw, 100vw"
+          className={`aspect-[21/9] w-full object-cover ${p.tipo === "infografia" ? "object-top" : ""}`}
+        />
+      </div>
+      <div className="-mt-3 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-6 pb-6 pt-8">
+        <Contexto p={p} />
+        <p className="mt-1.5 text-xl font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600 sm:text-2xl">
+          <ItemLink p={p} className="focus-visible:outline-none after:absolute after:inset-0 after:z-20 after:content-['']">
+            {p.title}
+          </ItemLink>
+        </p>
+        {p.summary && <p className="mt-3 text-sm leading-relaxed text-neutral-600">{p.summary}</p>}
+        {p.tipo === "columna" && <p className="mt-3 text-sm font-medium text-neutral-700">{p.author}</p>}
+      </div>
+    </div>
+  );
+}
