@@ -3,12 +3,16 @@
 import { useEffect, useRef } from "react";
 
 // The latest Reel, played on the page (2026-12-28). Swapped by hand when a
-// new Reel is posted: drop the MP4 (720x1280, H.264, faststart) and its
-// poster in public/reels/ and update REEL below.
+// new Reel is posted: drop the MP4 and its poster in public/reels/ and
+// update REEL below. The site's copy is cropped (the Reel's blank top and
+// bottom bands cut, 720 px wide, H.264, faststart); the original stays
+// untouched in observatorio-reel.
 const REEL = {
   src: "/reels/anillo-pm10-2025.mp4",
   poster: "/reels/anillo-pm10-2025.jpg",
   title: "¿Cómo cambia la calidad del aire durante el año?", // the video's label for screen readers
+  width: 720,
+  height: 1058,
 };
 
 export default function ReelCard() {
@@ -44,7 +48,9 @@ export default function ReelCard() {
         controls
         preload="metadata"
         aria-label={REEL.title}
-        className="block aspect-[9/16] w-full bg-white object-cover"
+        width={REEL.width}
+        height={REEL.height}
+        className="block h-auto w-full bg-white"
       />
     </section>
   );
