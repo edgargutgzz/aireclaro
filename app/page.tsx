@@ -22,11 +22,6 @@ import type { Data, Sensor } from "@/components/mapa/types";
 const destacadas = DESTACADAS.map((slug) => publicaciones.find((p) => p.slug === slug)).filter(
   (p): p is (typeof publicaciones)[number] => p !== undefined,
 );
-// Shorter summaries for the home cards only; the library keeps the full
-// text (user 2026-12-29).
-const RESUMEN_HOME: Record<string, string> = {
-  "efectos-contaminacion-aire-salud": "Cómo afecta la contaminación del aire a la salud y qué son las partículas PM10 y PM2.5.",
-};
 
 // The live card reads the map's own cached feeds (components/data/cache.ts);
 // the page re-renders at most every 5 minutes, and LiveRefresh keeps an open
@@ -114,7 +109,7 @@ export default async function Home() {
                 shorter summary would get a shorter photo. */}
             <div className="hidden lg:grid lg:auto-rows-fr lg:gap-8">
               {destacadas.map((p) => (
-                <PublicacionDestacada key={p.slug} publicacion={p} sinContexto resumen={RESUMEN_HOME[p.slug]} />
+                <PublicacionDestacada key={p.slug} publicacion={p} sinContexto />
               ))}
             </div>
             {/* The hero: the photo in its own rounded card, overlapping the

@@ -283,7 +283,7 @@ const INFOGRAFIAS: Documento[] = [
     author: OCCAMM,
     pages: 1,
     summary:
-      "Cómo afecta la contaminación del aire a la salud a corto y largo plazo, qué son las partículas PM10 y PM2.5, y su concentración promedio anual en cada estación de monitoreo de Monterrey.",
+      "Cómo afecta la contaminación del aire a la salud y qué son las partículas PM10 y PM2.5.",
   },
   {
     slug: "perspectiva-social-contaminacion-aire",
