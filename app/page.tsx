@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
-import { DESTACADAS, publicaciones } from "@/app/publicaciones/data";
+import { DESTACADAS, DOCUMENTAL_DESTACADO, publicaciones } from "@/app/publicaciones/data";
 import { PublicacionDestacada } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
@@ -17,11 +17,11 @@ import { fetchWithFallback } from "@/utils/fetch";
 import { buildSelection, pickDefaultSensor } from "@/components/mapa/lib";
 import type { Data, Sensor } from "@/components/mapa/types";
 
-// The library's featured items, in its order: the report, the documentary,
-// the infographic.
-const destacadas = DESTACADAS.map((slug) => publicaciones.find((p) => p.slug === slug)).filter(
-  (p): p is (typeof publicaciones)[number] => p !== undefined,
-);
+// The library's featured items, in its order, without the documentary
+// (removed from the home, user 2026-12-29): the report, the infographic.
+const destacadas = DESTACADAS.filter((slug) => slug !== DOCUMENTAL_DESTACADO)
+  .map((slug) => publicaciones.find((p) => p.slug === slug))
+  .filter((p): p is (typeof publicaciones)[number] => p !== undefined);
 
 // The live card reads the map's own cached feeds (components/data/cache.ts);
 // the page re-renders at most every 5 minutes, and LiveRefresh keeps an open
@@ -101,8 +101,8 @@ export default async function Home() {
             <ReelCard />
           </div>
           <div className="flex flex-col gap-6 lg:gap-8">
-            {/* The library's featured items (report, documentary,
-                infographic; user 2026-12-29), above the hero on desktop, in
+            {/* The library's featured items (report, infographic; user
+                2026-12-29), above the hero on desktop, in
                 the library's horizontal card. A blank under the column is
                 fine; a phone already scrolls through enough. Equal rows
                 (auto-rows-fr): each card's height follows its text, so a
