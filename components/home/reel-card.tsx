@@ -64,11 +64,14 @@ export default function ReelCard() {
   // controls: iOS Safari greys the whole frame while they show (2026-12-28),
   // so two small buttons of our own sit in a thin row under the video (the
   // cropped frame has no blank corner to hold them without covering text).
-  // On a phone there are none: it just loops, muted (2026-12-28).
+  // On a phone there are none: it just loops, muted (2026-12-28). The video
+  // is its own rounded card over the stone-50 controls row tucked under it,
+  // the same stacking as the air card and the hero (2026-12-29).
   const btn =
     "flex h-8 w-8 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-stone-100 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15";
   return (
-    <section aria-label="Nuestro último reel" className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+    <section aria-label="Nuestro último reel" className="flex flex-col">
+      <div className="relative z-10 overflow-hidden rounded-2xl border border-stone-200 bg-white">
       <video
         ref={ref}
         src={REEL.src}
@@ -84,7 +87,8 @@ export default function ReelCard() {
         onPause={() => setPlaying(false)}
         className="block h-auto w-full bg-white"
       />
-      <div className="hidden items-center justify-between border-t border-stone-100 px-2 py-1 lg:flex">
+      </div>
+      <div className="-mt-3 hidden items-center justify-between rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-2 pb-1 pt-4 lg:flex">
         <button type="button" onClick={togglePlay} aria-label={playing ? "Pausar" : "Reproducir"} className={btn}>
           {playing ? <Pause aria-hidden="true" className="h-4 w-4" /> : <Play aria-hidden="true" className="ml-0.5 h-4 w-4" />}
         </button>
