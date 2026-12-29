@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronRight, MapPin, UsersRound } from "lucide-react";
+import { ChevronDown, UsersRound } from "lucide-react";
 import { getQualityInfo, type QualityInfo } from "@/lib/air-quality";
 import { AirNowHeader, RecRow, groupByAdvice } from "@/components/mapa/station-card";
 import { toFreshness } from "@/components/mapa/lib";
@@ -55,21 +55,12 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
           <ScaleBar labels="ends" current={subject.pm25} />
         </div>
       </div>
-      {/* Población general and the sensitive groups. */}
-      <div className="relative z-[5] -mt-3 overflow-hidden rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 pt-3">
+      {/* Población general and the sensitive groups (the link to the map
+          below them was removed for now, 2026-12-28). */}
+      <div className="-mt-3 overflow-hidden rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 pt-3">
         <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
         <SensitiveGroups info={quality} />
       </div>
-      {/* The link to the map, a third tier tucked under the advice the same
-          way, one shade darker (2026-12-29). */}
-      <Link
-        href="/calidad-del-aire"
-        className="-mt-3 flex items-center gap-2.5 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-100 px-6 pb-3.5 pt-[26px] text-[15px] font-semibold text-neutral-900 transition-colors hover:bg-stone-200/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-stone-900/15"
-      >
-        <MapPin aria-hidden="true" className="h-[18px] w-[18px] flex-shrink-0 text-[#226caf]" />
-        <span className="min-w-0 flex-1">Ver el mapa por estación</span>
-        <ChevronRight aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-neutral-400" />
-      </Link>
     </section>
   );
 }

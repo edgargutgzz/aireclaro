@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
-import { DOCUMENTAL_DESTACADO, INFORME_DESTACADO, publicaciones } from "@/app/publicaciones/data";
+import { DESTACADAS, publicaciones } from "@/app/publicaciones/data";
 import { PublicacionDestacada } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
@@ -17,8 +17,11 @@ import { fetchWithFallback } from "@/utils/fetch";
 import { buildSelection, pickDefaultSensor } from "@/components/mapa/lib";
 import type { Data, Sensor } from "@/components/mapa/types";
 
-const informe = publicaciones.find((p) => p.slug === INFORME_DESTACADO);
-const documental = publicaciones.find((p) => p.slug === DOCUMENTAL_DESTACADO);
+// The library's featured items, in its order: the report, the documentary,
+// the infographic.
+const destacadas = DESTACADAS.map((slug) => publicaciones.find((p) => p.slug === slug)).filter(
+  (p): p is (typeof publicaciones)[number] => p !== undefined,
+);
 
 // The live card reads the map's own cached feeds (components/data/cache.ts);
 // the page re-renders at most every 5 minutes, and LiveRefresh keeps an open
@@ -98,18 +101,17 @@ export default async function Home() {
             <ReelCard />
           </div>
           <div className="flex flex-col gap-6 lg:gap-8">
-            {/* The featured report and the documentary, above the hero on
-                desktop, in the library's horizontal card at its own size
-                (user 2026-12-29: a blank under the column is fine); a phone
-                already scrolls through enough. */}
-            {informe && (
-              <div className="hidden lg:flex lg:flex-col lg:gap-8">
-                <PublicacionDestacada publicacion={informe} />
-                {/* The documentary, in the same card (user 2026-12-29; it
-                    replaced Adopta un sensor the same day). */}
-                {documental && <PublicacionDestacada publicacion={documental} />}
-              </div>
-            )}
+            {/* The library's featured items (report, documentary,
+                infographic; user 2026-12-29), above the hero on desktop, in
+                the library's horizontal card. A blank under the column is
+                fine; a phone already scrolls through enough. Equal rows
+                (auto-rows-fr): each card's height follows its text, so a
+                shorter summary would get a shorter photo. */}
+            <div className="hidden lg:grid lg:auto-rows-fr lg:gap-8">
+              {destacadas.map((p) => (
+                <PublicacionDestacada key={p.slug} publicacion={p} />
+              ))}
+            </div>
             {/* The hero: the photo in its own rounded card, overlapping the
                 stone-50 text card tucked under it, the same stacking as the
                 air card's level and advice (user 2026-12-29). The text
