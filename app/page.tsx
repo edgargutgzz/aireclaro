@@ -86,7 +86,7 @@ export default async function Home() {
       <JsonLd data={websiteSchema} />
       <LiveRefresh />
       <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-8 lg:px-8 lg:pb-32">
-        <div className={`grid grid-cols-1 gap-6 lg:items-start lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
+        <div className={`grid grid-cols-1 gap-6 lg:items-stretch lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
           {/* The air card's section is h-full; the wrapper div keeps it at
               its own height so it doesn't squeeze the Reel. */}
           <div className="flex flex-col gap-6 lg:gap-8">
@@ -115,15 +115,18 @@ export default async function Home() {
               </div>
             </div>
             {/* The two newest publications fill the space under the hero on
-                desktop (2026-12-28); a phone already scrolls through enough. */}
-            <section aria-labelledby="home-publicaciones" className="hidden lg:block">
+                desktop (2026-12-28); a phone already scrolls through enough.
+                The columns stretch to one height and the covers take the
+                spare height, so both columns end level (no blank under
+                them, user 2026-12-28). */}
+            <section aria-labelledby="home-publicaciones" className="hidden lg:flex lg:flex-1 lg:flex-col">
               <div className="mb-4 flex items-baseline justify-between">
                 <h2 id="home-publicaciones" className="text-lg font-semibold text-neutral-900">Publicaciones recientes</h2>
                 <Link href="/publicaciones" className="text-sm font-semibold text-[#226caf] hover:underline">Ver todas</Link>
               </div>
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid flex-1 grid-cols-2 gap-6">
                 {publicaciones.slice(0, 2).map((p) => (
-                  <PublicacionCard key={p.slug} publicacion={p} />
+                  <PublicacionCard key={p.slug} publicacion={p} fill />
                 ))}
               </div>
             </section>

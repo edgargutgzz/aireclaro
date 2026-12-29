@@ -20,7 +20,9 @@ function ItemLink({ p, className, children }: { p: Publicacion; className: strin
   );
 }
 
-export function PublicacionCard({ publicacion: p, priority = false }: { publicacion: Publicacion; priority?: boolean }) {
+// `fill`: the cover grows to take the card's spare height (the home page
+// stretches the cards to end level with the column beside them).
+export function PublicacionCard({ publicacion: p, priority = false, fill = false }: { publicacion: Publicacion; priority?: boolean; fill?: boolean }) {
   return (
     <ItemLink
       p={p}
@@ -33,9 +35,9 @@ export function PublicacionCard({ publicacion: p, priority = false }: { publicac
         height={360}
         sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 100vw"
         preload={priority}
-        className={`aspect-video w-full object-cover ${p.tipo === "infografia" ? "object-top" : ""}`}
+        className={`w-full object-cover ${fill ? "min-h-[160px] flex-1" : "aspect-video"} ${p.tipo === "infografia" ? "object-top" : ""}`}
       />
-      <div className="flex flex-1 flex-col p-4">
+      <div className={`flex flex-col p-4 ${fill ? "" : "flex-1"}`}>
         <Contexto p={p} />
         <p className="mt-1.5 text-lg font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600">{p.title}</p>
         {p.tipo === "columna" && <p className="mt-auto truncate pt-3 text-sm font-medium text-neutral-700">{p.author}</p>}
