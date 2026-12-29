@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 
 // The latest Reel, played on the page (2026-12-28). Swapped by hand when a
 // new Reel is posted: drop the MP4 and its poster in public/reels/ and
@@ -21,7 +21,6 @@ export default function ReelCard() {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
 
   // Muted and looping, it plays while on screen and pauses off it, unless
   // the visitor paused it; with reduced motion it waits for the play button.
@@ -53,17 +52,12 @@ export default function ReelCard() {
     }
   };
 
-  const toggleMute = () => {
-    const video = ref.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setMuted(video.muted);
-  };
-
   // Only the video: it carries its own title (2026-12-28). No native
   // controls: iOS Safari greys the whole frame while they show (2026-12-28),
-  // so two small buttons of our own sit in a thin row under the video (the
-  // cropped frame has no blank corner to hold them without covering text).
+  // so one small play/pause button of our own sits in a thin row under the
+  // video (the cropped frame has no blank corner to hold it without covering
+  // text). The Reel is silent, so there is no sound button and the web copy
+  // carries no audio track (2026-12-29).
   // On a phone there are none: it just loops, muted (2026-12-28). The video
   // is its own rounded card over the stone-50 controls row tucked under it,
   // the same stacking as the air card and the hero (2026-12-29).
@@ -88,12 +82,9 @@ export default function ReelCard() {
         className="block h-auto w-full bg-white"
       />
       </div>
-      <div className="-mt-3 hidden items-center justify-between rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-2 pb-1 pt-4 lg:flex">
+      <div className="-mt-3 hidden items-center rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-2 pb-1 pt-4 lg:flex">
         <button type="button" onClick={togglePlay} aria-label={playing ? "Pausar" : "Reproducir"} className={btn}>
           {playing ? <Pause aria-hidden="true" className="h-4 w-4" /> : <Play aria-hidden="true" className="ml-0.5 h-4 w-4" />}
-        </button>
-        <button type="button" onClick={toggleMute} aria-label={muted ? "Activar sonido" : "Silenciar"} className={btn}>
-          {muted ? <VolumeX aria-hidden="true" className="h-4 w-4" /> : <Volume2 aria-hidden="true" className="h-4 w-4" />}
         </button>
       </div>
     </section>

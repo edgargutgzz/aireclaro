@@ -5,8 +5,8 @@ import { SITE_URL } from "@/lib/site";
 import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
-import { INFORME_DESTACADO, publicaciones } from "@/app/publicaciones/data";
-import { PublicacionDestacada, TarjetaHorizontal } from "@/components/publicaciones/tarjetas";
+import { DOCUMENTAL_DESTACADO, INFORME_DESTACADO, publicaciones } from "@/app/publicaciones/data";
+import { PublicacionDestacada } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
 import PurpleAirSensors from "@/components/data/purple-air-sensors";
@@ -18,6 +18,7 @@ import { buildSelection, pickDefaultSensor } from "@/components/mapa/lib";
 import type { Data, Sensor } from "@/components/mapa/types";
 
 const informe = publicaciones.find((p) => p.slug === INFORME_DESTACADO);
+const documental = publicaciones.find((p) => p.slug === DOCUMENTAL_DESTACADO);
 
 // The live card reads the map's own cached feeds (components/data/cache.ts);
 // the page re-renders at most every 5 minutes, and LiveRefresh keeps an open
@@ -97,23 +98,16 @@ export default async function Home() {
             <ReelCard />
           </div>
           <div className="flex flex-col gap-6 lg:gap-8">
-            {/* The featured report and Adopta un sensor, above the hero on
+            {/* The featured report and the documentary, above the hero on
                 desktop, in the library's horizontal card at its own size
                 (user 2026-12-29: a blank under the column is fine); a phone
                 already scrolls through enough. */}
             {informe && (
               <div className="hidden lg:flex lg:flex-col lg:gap-8">
                 <PublicacionDestacada publicacion={informe} />
-                {/* Adopta un sensor, in the same card (user 2026-12-29).
-                    Copy and photo as on /proyectos. */}
-                <TarjetaHorizontal
-                  href="/adopta-sensor"
-                  image="/adopta-sensor/paso4.webp"
-                  imageClass="object-[50%_25%]"
-                  contexto={<p className="text-xs font-semibold text-neutral-700">Proyecto</p>}
-                  title="Adopta un sensor"
-                  summary="Adopta un sensor de forma gratuita y colabora en la medición de la calidad del aire en tu comunidad."
-                />
+                {/* The documentary, in the same card (user 2026-12-29; it
+                    replaced Adopta un sensor the same day). */}
+                {documental && <PublicacionDestacada publicacion={documental} />}
               </div>
             )}
             {/* The hero: the photo in its own rounded card, overlapping the

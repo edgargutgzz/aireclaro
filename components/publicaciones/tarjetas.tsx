@@ -86,8 +86,8 @@ export function PublicacionRow({ publicacion: p }: { publicacion: Publicacion })
 
 // The wide horizontal card: photo first (two fifths), then a context line,
 // the title and a summary. The title is the link, stretched over the whole
-// card (an ::after layer). Shared by the library's featured items and the
-// home page's project card, so the two can't drift.
+// card (an ::after layer). The library's featured items use it (also on
+// the home page); it takes plain props so a non-publication can reuse it.
 export function TarjetaHorizontal({
   href,
   image,
