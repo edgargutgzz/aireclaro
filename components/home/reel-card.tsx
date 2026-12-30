@@ -40,12 +40,13 @@ export default function ReelCard() {
   // all: native ones grey the whole frame on iOS Safari (2026-12-28), the
   // Reel is silent (no audio track in the web copy), and the play/pause
   // button under it was removed (2026-12-29). It just loops.
-  // On a phone (2026-12-30, "too short") it runs edge to edge, no side
-  // margin, corners or side lines, and its blank side margins are trimmed
-  // (44 of each 51 px, object-cover on a 992-wide frame; the content spans
-  // columns 51 to 1028 over the whole video): 390 px wide, about 624 tall.
+  // On a phone (2026-12-30, "too short") its blank side margins are
+  // trimmed (44 of each 51 px, object-cover on a 992-wide frame; the content
+  // spans columns 51 to 1028 over the whole video), so it's taller in the
+  // same card: 342 px wide, about 547 tall at 390 (was 503). Edge to edge
+  // (624 tall) was tried the same day and didn't fit the screen.
   return (
-    <section aria-label="Nuestro último reel" className="overflow-hidden rounded-2xl border border-stone-200 bg-white max-sm:-mx-6 max-sm:rounded-none max-sm:border-x-0">
+    <section aria-label="Nuestro último reel" className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
       <video
         ref={ref}
         src={REEL.src}
