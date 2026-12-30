@@ -161,13 +161,13 @@ export function PublicacionDestacada({
 }
 
 // The home page's card for a featured item (user 2026-12-30): the cover in
-// its own rounded card (no outline, user 2026-12-30) over a stone-50 tier
-// with the title, the same stacking as the air card's level and advice. The title in regular weight;
+// its own rounded card over a stone-50 tier with the title, the same
+// stacking as the air card's level and advice. The title in regular weight;
 // the tier's top padding adds back the 12px overlap. Two side by side from sm.
 export function PublicacionApilada({ publicacion: p }: { publicacion: Publicacion }) {
   return (
     <div className="group relative flex flex-col rounded-2xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15">
-      <div className="relative z-10 overflow-hidden rounded-2xl bg-white">
+      <div className="relative z-10 overflow-hidden rounded-2xl border border-stone-200 bg-white">
         <Image
           src={p.image}
           alt=""
