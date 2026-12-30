@@ -78,7 +78,7 @@ export function AdviceText({ advice, full, className, source = "NOM-172-SEMARNAT
 // name(s), then the official sentence.
 // `who` takes several names when groups share the advice: one name per line
 // (2026-11-04, a comma-joined run-on read as one long group).
-export function RecRow({ icons, who, advice, info, lead = false, full }: { icons: LucideIcon[]; who: string | string[]; advice: string; info: QualityInfo; lead?: boolean; full?: string }) {
+export function RecRow({ icons, who, advice, info, lead = false, full, home = false }: { icons: LucideIcon[]; who: string | string[]; advice: string; info: QualityInfo; lead?: boolean; full?: string; home?: boolean }) {
   return (
     <div className="grid grid-cols-[auto_1fr] gap-3.5 px-[18px] py-4">
       <div aria-hidden="true" className="flex">
@@ -96,7 +96,7 @@ export function RecRow({ icons, who, advice, info, lead = false, full }: { icons
         <p className="text-sm font-semibold leading-snug text-neutral-900">
           {Array.isArray(who) ? who.map((name) => <span key={name} className="block">{name}</span>) : who}
         </p>
-        <AdviceText advice={advice} full={full} className={`mt-1 text-[15px] leading-relaxed ${lead ? "text-neutral-800" : "text-neutral-600"}`} />
+        <AdviceText advice={advice} full={full} className={`mt-1 leading-relaxed ${home ? "text-base text-neutral-700" : `text-[15px] ${lead ? "text-neutral-800" : "text-neutral-600"}`}`} />
       </div>
     </div>
   );
@@ -159,10 +159,13 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
       <div className={`overflow-hidden ${flush ? "" : "rounded-xl border border-stone-200"} ${stretch ? "flex h-full flex-col" : ""}`} style={{ backgroundColor: quality.color, color: onFill }}>
         <div className={`flex items-baseline-last justify-between gap-3 p-6 ${stretch ? "flex-1" : ""}`}>
           <div className="min-w-0">
-            <p className="text-xs font-medium uppercase leading-none tracking-wide">Calidad del aire</p>
+            <p className={`text-xs uppercase leading-none tracking-wide ${stretch ? "font-semibold" : "font-medium"}`}>Calidad del aire</p>
             {/* "Extremadamente mala" can't fit at 44px beside the number, so
                 it shows as "Extrem. mala", the legend's own short form;
                 screen readers get the full name. */}
+            {/* On the homepage (stretch, 2026-12-30) the label is 600, the
+                number 800 like the level, and the foot gray 500 with the
+                time in 900 600: home's four text styles. */}
             {/* Sizes come from one 1.25 type scale (2026-11-05): label 12,
               unit and foot 14, level and number 44 (56 on the homepage's
               stretched desktop card). Under sm they grow with the screen,
@@ -184,7 +187,7 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
           </div>
           {subject.pm25 !== null && (
             <p className="flex-shrink-0 text-right">
-              <span className={`block text-[clamp(36px,10vw,44px)] font-bold leading-none tracking-tight sm:text-[44px] ${stretch ? "lg:text-[56px]" : ""}`}>{roundPM25(subject.pm25)}</span>
+              <span className={`block text-[clamp(36px,10vw,44px)] leading-none tracking-tight sm:text-[44px] ${stretch ? "font-extrabold lg:text-[56px]" : "font-bold"}`}>{roundPM25(subject.pm25)}</span>
               <span className="text-sm">μg/m³ PM2.5</span>
             </p>
           )}
@@ -204,9 +207,9 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
               <FreshnessDot status={freshness.status} color={quality.color} />
               {/* "Actualizado 1:00 PM" (2026-11-03, replaced "Hoy, 1:00 PM");
                   a past day still shows: "Actualizado ayer 11:00 PM". */}
-              <span className="whitespace-nowrap text-neutral-600">
+              <span className={`whitespace-nowrap ${stretch ? "text-neutral-500" : "text-neutral-600"}`}>
                 Actualizado{" "}
-                <time dateTime={freshness.dateTime} className="font-medium text-neutral-800">
+                <time dateTime={freshness.dateTime} className={stretch ? "font-semibold text-neutral-900" : "font-medium text-neutral-800"}>
                   {readingTimeLabel(new Date(freshness.dateTime))}
                 </time>
               </span>
@@ -217,7 +220,7 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
                 ellipsis; the scrollbar is hidden, the trackpad or a drag
                 moves it. */}
             {place && (
-              <p className="flex min-w-0 items-center gap-1.5 text-neutral-600">
+              <p className={`flex min-w-0 items-center gap-1.5 ${stretch ? "text-neutral-500" : "text-neutral-600"}`}>
                 <PlaceIcon aria-hidden="true" className="h-3.5 w-3.5 flex-shrink-0 text-neutral-500" />
                 <span className="min-w-0 md:-my-1 md:overflow-x-auto md:whitespace-nowrap md:py-1 md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden">{place}</span>
               </p>

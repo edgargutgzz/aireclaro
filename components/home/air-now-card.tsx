@@ -52,13 +52,13 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
         </Link>
         {/* The map's scale, its dot on the level. */}
         <div className="px-6 pb-5 pt-6">
-          <ScaleBar labels="ends" current={subject.pm25} />
+          <ScaleBar labels="ends" current={subject.pm25} home />
         </div>
       </div>
       {/* Población general and the sensitive groups (the link to the map
           below them was removed for now, 2026-12-28). */}
       <div className="-mt-3 overflow-hidden rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 pt-3">
-        <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
+        <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead home />
         <SensitiveGroups info={quality} />
       </div>
     </section>
@@ -99,7 +99,7 @@ function SensitiveGroups({ info }: { info: QualityInfo }) {
       <ul id={bodyId} hidden={!open}>
         {blocks.map(({ advice, groups, full }) => (
           <li key={advice} className="border-t border-stone-100">
-            <RecRow icons={groups.map((g) => g.icon)} who={groups.map((g) => g.label)} advice={advice} info={info} full={full} />
+            <RecRow icons={groups.map((g) => g.icon)} who={groups.map((g) => g.label)} advice={advice} info={info} full={full} home />
           </li>
         ))}
       </ul>

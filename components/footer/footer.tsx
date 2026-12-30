@@ -38,7 +38,7 @@ const COLUMNAS = [
   },
 ];
 
-const EYEBROW = "mb-3 text-xs font-medium uppercase leading-none tracking-wide text-neutral-600";
+const EYEBROW = "mb-3 text-xs font-semibold uppercase leading-none tracking-wide text-neutral-500";
 
 export default function Footer() {
   return (
@@ -59,7 +59,7 @@ export default function Footer() {
                   <li key={href}>
                     <Link
                       href={href}
-                      className="rounded-xl text-sm text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
+                      className="rounded-xl text-sm text-neutral-500 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
                     >
                       {label}
                     </Link>
@@ -77,7 +77,7 @@ export default function Footer() {
           <p className={EYEBROW}>Contacto</p>
           <a
             href="mailto:contacto@observatoriodelaire.com"
-            className="flex items-center gap-2 rounded-xl text-sm text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
+            className="flex items-center gap-2 rounded-xl text-sm text-neutral-500 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
           >
             <Mail className="h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
             contacto@observatoriodelaire.com
@@ -86,7 +86,7 @@ export default function Footer() {
             href="https://maps.app.goo.gl/uYj6u7VH1BzvbFJfA"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 flex items-start gap-2 rounded-xl text-sm leading-relaxed text-neutral-600 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
+            className="mt-2 flex items-start gap-2 rounded-xl text-sm leading-relaxed text-neutral-500 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
           >
             <MapPin className="mt-1 h-4 w-4 shrink-0 text-neutral-400" aria-hidden />
             <span>
@@ -122,14 +122,14 @@ export default function Footer() {
       </div>
 
       <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-neutral-600">
+        <p className="text-xs text-neutral-500">
           &copy; {new Date().getFullYear()} Observatorio Ciudadano de la Calidad del Aire del Área Metropolitana de Monterrey
         </p>
         <Link
           href="https://datacomun.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="self-start whitespace-nowrap rounded-xl text-xs text-neutral-600 transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
+          className="self-start whitespace-nowrap rounded-xl text-xs text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15"
         >
           {/* Quiet like the © line: the site speaks for the Observatory. */}
           Desarrollado por datacomun

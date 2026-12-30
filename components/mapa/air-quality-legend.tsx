@@ -17,7 +17,8 @@ import { AdviceText } from "./station-card";
 // segment. The
 // segments are equal width, so the dot names the level, not a position
 // within it.
-export function ScaleBar({ className = "", labels = "thresholds", current = null }: { className?: string; labels?: "thresholds" | "ends"; current?: number | null }) {
+// `home`: the homepage's 12px 600 label style for the ends (2026-12-30).
+export function ScaleBar({ className = "", labels = "thresholds", current = null, home = false }: { className?: string; labels?: "thresholds" | "ends"; current?: number | null; home?: boolean }) {
   const count = IMECA_LEVELS.length;
   const currentIndex = current != null ? IMECA_LEVELS.findIndex((level) => current <= level.limit) : -1;
   const currentLevel = currentIndex >= 0 ? IMECA_LEVELS[currentIndex] : null;
@@ -40,7 +41,7 @@ export function ScaleBar({ className = "", labels = "thresholds", current = null
         // Collapsed state: the two ends carry the direction and the worst case,
         // which need no unit to read. The exact breaks, the μg/m³ and the NOM
         // citation all wait for the expanded list.
-        <span className="mt-1 flex justify-between text-[11px] font-medium leading-none text-neutral-500">
+        <span className={`flex justify-between leading-none text-neutral-500 ${home ? "mt-1.5 text-xs font-semibold" : "mt-1 text-[11px] font-medium"}`}>
           <span className="whitespace-nowrap">{IMECA_LEVELS[0].label}</span>
           {/* Abbreviated here only: the full "Extremadamente mala" is the axis
               end, not a value, and the expanded list spells it out. */}
