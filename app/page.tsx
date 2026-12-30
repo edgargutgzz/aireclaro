@@ -5,7 +5,6 @@ import { SITE_URL } from "@/lib/site";
 import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
-import DiasCard from "@/components/home/dias-card";
 import { DESTACADAS, DOCUMENTAL_DESTACADO, publicaciones } from "@/app/publicaciones/data";
 import { PublicacionApilada } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
@@ -102,7 +101,7 @@ export default async function Home() {
             </div>
             <ReelCard />
           </div>
-          <div className="flex min-w-0 flex-col gap-6 lg:gap-8">
+          <div className="flex flex-col gap-6 lg:gap-8">
             {/* The library's featured items (report, infographic; user
                 2026-12-29), above the hero: two stacked cards side by side
                 from sm (user 2026-12-30), one under the other on a phone. */}
@@ -132,8 +131,6 @@ export default async function Home() {
                 </p>
               </div>
             </div>
-            {/* This year's days over the norm, opening /datos (2026-12-30). */}
-            <DiasCard />
           </div>
         </div>
       </div>
