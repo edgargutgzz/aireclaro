@@ -165,7 +165,7 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
                 screen readers get the full name. */}
             {/* On the homepage (stretch, 2026-12-30) the label is 600, the
                 number 800 like the level, and the foot gray 500 with the
-                time in 900, regular weight: home's four text styles. */}
+                time like the rest of the line: home's four text styles. */}
             {/* Sizes come from one 1.25 type scale (2026-11-05): label 12,
               unit and foot 14, level and number 44 (56 on the homepage's
               stretched desktop card). Under sm they grow with the screen,
@@ -209,7 +209,7 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
                   a past day still shows: "Actualizado ayer 11:00 PM". */}
               <span className={`whitespace-nowrap ${stretch ? "text-neutral-500" : "text-neutral-600"}`}>
                 Actualizado{" "}
-                <time dateTime={freshness.dateTime} className={stretch ? "text-neutral-900" : "font-medium text-neutral-800"}>
+                <time dateTime={freshness.dateTime} className={stretch ? "" : "font-medium text-neutral-800"}>
                   {readingTimeLabel(new Date(freshness.dateTime))}
                 </time>
               </span>
