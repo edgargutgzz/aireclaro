@@ -208,9 +208,9 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
               {/* "Actualizado 1:00 PM" (2026-11-03, replaced "Hoy, 1:00 PM");
                   a past day still shows: "Actualizado ayer 11:00 PM". */}
               <span className={`whitespace-nowrap ${stretch ? "text-neutral-500" : "text-neutral-600"}`}>
-                {/* Home shows the time alone (2026-12-30); screen readers
-                    still hear "Actualizado". */}
-                <span className={stretch ? "sr-only" : ""}>Actualizado </span>
+                {/* Home says "Medición: 1:00 PM" (2026-12-30): the time
+                    is when it was measured; the map keeps "Actualizado". */}
+                {stretch ? "Medición: " : "Actualizado "}
                 <time dateTime={freshness.dateTime} className={stretch ? "" : "font-medium text-neutral-800"}>
                   {readingTimeLabel(new Date(freshness.dateTime))}
                 </time>
