@@ -57,7 +57,7 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
       </div>
       {/* Población general and the sensitive groups (the link to the map
           below them was removed for now, 2026-12-28). */}
-      <div className="-mt-3 overflow-hidden rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 pt-3">
+      <div className="-mt-3 overflow-hidden rounded-b-2xl border border-t-0 border-stone-200 bg-white pt-3">
         <RecRow icons={[UsersRound]} who="Población general" advice={quality.generalRec} full={quality.generalFull} info={quality} lead />
         <SensitiveGroups info={quality} />
       </div>
