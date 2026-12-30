@@ -40,7 +40,7 @@ export default function AirNowCard({ subject }: { subject: SelectedSensor | null
     // card is stacked under the level card: full width, light stone, its
     // top tucked beneath (2026-12-28, "Conectar las tarjetas" option 7).
     <section aria-label="Calidad del aire ahora" className="flex h-full flex-col">
-      <div className="relative z-10 overflow-hidden rounded-2xl bg-white">
+      <div className="relative z-10 overflow-hidden rounded-2xl border border-stone-200 bg-white">
         {/* The level opens the map (2026-11-03): the reading leads to where
             it comes from. */}
         <Link
