@@ -86,11 +86,12 @@ export default async function Home() {
     // Two columns from lg (2026-12-28): the air card with the latest Reel
     // under it (5 of 12 columns), the hero on the right with the two newest
     // publications under it (desktop only). Stacked on a phone: air, Reel, hero.
-    // Ends like every page (pb-24 lg:pb-32 before the footer).
+    // A shorter gap to the footer than other pages (pb-12 lg:pb-16, user
+    // 2026-12-30; pages use pb-24 lg:pb-32).
     <div className="flex min-h-below-header flex-col">
       <JsonLd data={websiteSchema} />
       <LiveRefresh />
-      <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-8 lg:px-8 lg:pb-32">
+      <div className="mx-auto w-full max-w-7xl px-6 pb-12 pt-8 lg:px-8 lg:pb-16">
         <div className={`grid grid-cols-1 gap-6 lg:items-stretch lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
           {/* The air card's section is h-full; the wrapper div keeps it at
               its own height so it doesn't squeeze the Reel. */}
