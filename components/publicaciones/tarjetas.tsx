@@ -141,7 +141,7 @@ export function TarjetaHorizontal({
 // A library's featured item: wider than the rows, its full summary showing.
 // It reads like a row (the same context line, title, and a column's author
 // last) so the library has one pattern. Sharing is on the item's page.
-// `compacta` (the home page, 2026-12-29): no type · year line, a 20 px
+// `compacta` (the home page, 2026-12-29): no type · year line, no summary, a 20 px
 // title, and the photo taking half the card (a bigger cover; the short
 // title keeps the card low enough that it's barely cropped).
 export function PublicacionDestacada({
@@ -160,7 +160,7 @@ export function PublicacionDestacada({
       imageClass={p.tipo === "infografia" ? "object-top" : ""}
       contexto={compacta ? undefined : <Contexto p={p} />}
       title={p.title}
-      summary={p.summary}
+      summary={compacta ? undefined : p.summary}
       pie={p.tipo === "columna" ? <p className="mt-3 text-sm font-medium text-neutral-700">{p.author}</p> : undefined}
       priority={priority}
       tituloChico={compacta}
