@@ -41,7 +41,7 @@ export default function ReelCard() {
   // Reel is silent (no audio track in the web copy), and the play/pause
   // button under it was removed (2026-12-29). It just loops.
   return (
-    <section aria-label="Nuestro último reel" className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+    <section aria-label="Nuestro último reel" className="overflow-hidden rounded-2xl bg-white">
       <video
         ref={ref}
         src={REEL.src}

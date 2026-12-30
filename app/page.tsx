@@ -115,7 +115,7 @@ export default async function Home() {
                 card's top padding adds back the 12px overlap. The paragraph
                 is measured in ch. */}
             <div className="flex flex-col">
-              <div className="relative z-10 flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
+              <div className="relative z-10 flex flex-col overflow-hidden rounded-2xl bg-white">
                 <AirQualitySlider />
               </div>
               <div className="-mt-3 flex flex-col gap-5 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-5 pb-6 pt-9 sm:gap-4 sm:px-6 sm:pb-6 sm:pt-9 lg:px-8 lg:pb-8 lg:pt-11">
