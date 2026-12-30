@@ -6,7 +6,7 @@ import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
 import { DESTACADAS, DOCUMENTAL_DESTACADO, publicaciones } from "@/app/publicaciones/data";
-import { PublicacionDestacada } from "@/components/publicaciones/tarjetas";
+import { PublicacionApilada } from "@/components/publicaciones/tarjetas";
 import { getQualityInfo } from "@/lib/air-quality";
 import LiveRefresh from "@/components/data/live-refresh";
 import PurpleAirSensors from "@/components/data/purple-air-sensors";
@@ -102,14 +102,11 @@ export default async function Home() {
           </div>
           <div className="flex flex-col gap-6 lg:gap-8">
             {/* The library's featured items (report, infographic; user
-                2026-12-29), above the hero, in the library's horizontal
-                card (photo above the text on a phone, shown there too since
-                2026-12-29). A blank under the column is fine. Equal rows
-                (auto-rows-fr): each card's height follows its text, so a
-                shorter summary would get a shorter photo. */}
-            <div className="grid gap-6 lg:auto-rows-fr lg:gap-8">
+                2026-12-29), above the hero: two stacked cards side by side
+                from sm (user 2026-12-30), one under the other on a phone. */}
+            <div className="grid gap-6 sm:grid-cols-2 lg:gap-8">
               {destacadas.map((p) => (
-                <PublicacionDestacada key={p.slug} publicacion={p} compacta />
+                <PublicacionApilada key={p.slug} publicacion={p} />
               ))}
             </div>
             {/* The hero: the photo in its own rounded card, overlapping the

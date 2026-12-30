@@ -84,10 +84,14 @@ export function PublicacionRow({ publicacion: p }: { publicacion: Publicacion })
   );
 }
 
+// A year range never breaks at its hyphen ("2025-" / "2026"): a
+// non-breaking hyphen between digits.
+const sinCorte = (title: string) => title.replace(/(\d)-(\d)/g, "$1\u2011$2");
+
 // The wide horizontal card: photo first (two fifths), then a context line,
 // the title and a summary. The title is the link, stretched over the whole
-// card (an ::after layer). The library's featured items use it (also on
-// the home page); it takes plain props so a non-publication can reuse it.
+// card (an ::after layer). The library's featured items use it; it takes
+// plain props so a non-publication can reuse it.
 export function TarjetaHorizontal({
   href,
   image,
@@ -97,8 +101,6 @@ export function TarjetaHorizontal({
   summary,
   pie,
   priority = false,
-  tituloChico = false,
-  fotoMitad = false,
 }: {
   href: string;
   image: string;
@@ -108,11 +110,9 @@ export function TarjetaHorizontal({
   summary?: string;
   pie?: React.ReactNode;
   priority?: boolean;
-  tituloChico?: boolean;
-  fotoMitad?: boolean;
 }) {
   return (
-    <div className={`group relative grid overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15 ${fotoMitad ? "sm:grid-cols-2" : "sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"}`}>
+    <div className="group relative grid overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <Image
         src={image}
         alt=""
@@ -124,11 +124,9 @@ export function TarjetaHorizontal({
       />
       <div className="flex flex-col justify-center p-5 sm:p-6">
         {contexto}
-        <p className={`${contexto ? "mt-1.5" : ""} text-xl font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600 ${tituloChico ? "" : "sm:text-2xl"}`}>
+        <p className={`${contexto ? "mt-1.5" : ""} text-xl font-semibold leading-snug text-neutral-800 group-hover:text-neutral-600 sm:text-2xl`}>
           <Link href={href} className="focus-visible:outline-none after:absolute after:inset-0 after:content-['']">
-            {/* A year range never breaks at its hyphen ("2025-" / "2026"):
-                a non-breaking hyphen between digits. */}
-            {title.replace(/(\d)-(\d)/g, "$1\u2011$2")}
+            {sinCorte(title)}
           </Link>
         </p>
         {summary && <p className="mt-3 text-sm leading-relaxed text-neutral-600">{summary}</p>}
@@ -141,30 +139,51 @@ export function TarjetaHorizontal({
 // A library's featured item: wider than the rows, its full summary showing.
 // It reads like a row (the same context line, title, and a column's author
 // last) so the library has one pattern. Sharing is on the item's page.
-// `compacta` (the home page, 2026-12-29): no type · year line, no summary, a 20 px
-// title, and the photo taking half the card (a bigger cover; the short
-// title keeps the card low enough that it's barely cropped).
 export function PublicacionDestacada({
   publicacion: p,
   priority = false,
-  compacta = false,
 }: {
   publicacion: Publicacion;
   priority?: boolean;
-  compacta?: boolean;
 }) {
   return (
     <TarjetaHorizontal
       href={`/publicaciones/${p.slug}`}
       image={p.image}
       imageClass={p.tipo === "infografia" ? "object-top" : ""}
-      contexto={compacta ? undefined : <Contexto p={p} />}
+      contexto={<Contexto p={p} />}
       title={p.title}
-      summary={compacta ? undefined : p.summary}
+      summary={p.summary}
       pie={p.tipo === "columna" ? <p className="mt-3 text-sm font-medium text-neutral-700">{p.author}</p> : undefined}
       priority={priority}
-      tituloChico={compacta}
-      fotoMitad={compacta}
     />
+  );
+}
+
+// The home page's card for a featured item (user 2026-12-30): the cover in
+// its own rounded card over a stone-50 tier with the title, the same
+// stacking as the air card's level and advice. The title in regular weight;
+// the tier's top padding adds back the 12px overlap. Two side by side from sm.
+export function PublicacionApilada({ publicacion: p }: { publicacion: Publicacion }) {
+  return (
+    <div className="group relative flex flex-col rounded-2xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15">
+      <div className="relative z-10 overflow-hidden rounded-2xl border border-stone-200 bg-white">
+        <Image
+          src={p.image}
+          alt=""
+          width={640}
+          height={360}
+          sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+          className={`aspect-video w-full object-cover ${p.tipo === "infografia" ? "object-top" : ""}`}
+        />
+      </div>
+      <div className="-mt-3 flex-1 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-5 pb-5 pt-7">
+        <p className="text-base leading-snug text-neutral-700 group-hover:text-neutral-500">
+          <Link href={`/publicaciones/${p.slug}`} className="focus-visible:outline-none after:absolute after:inset-0 after:content-['']">
+            {sinCorte(p.title)}
+          </Link>
+        </p>
+      </div>
+    </div>
   );
 }
