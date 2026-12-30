@@ -162,7 +162,8 @@ export function PublicacionDestacada({
 
 // The home page's card for a featured item (user 2026-12-30): the cover in
 // its own rounded card over a stone-50 tier with the title, the same
-// stacking as the air card's level and advice. The title in regular weight;
+// stacking as the air card's level and advice. The title a compact caption,
+// 14px medium (2026-12-30, "Título de las publicaciones" option 3);
 // the tier's top padding adds back the 12px overlap. Two side by side from sm.
 // The title's link layer sits above the cover (z-20 over its z-10), so the
 // whole card is clickable.
@@ -179,8 +180,8 @@ export function PublicacionApilada({ publicacion: p }: { publicacion: Publicacio
           className={`aspect-video w-full object-cover ${p.tipo === "infografia" ? "object-top" : ""}`}
         />
       </div>
-      <div className="-mt-3 flex-1 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-5 pb-5 pt-7">
-        <p className="text-base leading-snug text-neutral-700 group-hover:text-neutral-500">
+      <div className="-mt-3 flex-1 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-4 pb-3.5 pt-6">
+        <p className="text-sm font-medium leading-5 text-neutral-700 group-hover:text-neutral-500">
           <Link href={`/publicaciones/${p.slug}`} className="focus-visible:outline-none after:absolute after:inset-0 after:z-20 after:content-['']">
             {sinCorte(p.title)}
           </Link>
