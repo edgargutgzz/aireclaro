@@ -223,7 +223,11 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
                 moves it. */}
             {place && (
               <p className={`flex min-w-0 items-center gap-1.5 ${stretch ? "text-neutral-500" : "text-neutral-600"}`}>
-                <PlaceIcon aria-hidden="true" className="h-3.5 w-3.5 flex-shrink-0 text-neutral-500" />
+                {/* In a 16px slot like the freshness dot's, so the two line up
+                    when the foot wraps (a phone, 2026-12-30). */}
+                <span aria-hidden="true" className="flex h-4 w-4 flex-shrink-0 items-center justify-center">
+                  <PlaceIcon className="h-3.5 w-3.5 text-neutral-500" />
+                </span>
                 <span className="min-w-0 md:-my-1 md:overflow-x-auto md:whitespace-nowrap md:py-1 md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden">{place}</span>
               </p>
             )}
@@ -245,7 +249,9 @@ export function AirNowHeader({ subject, freshness, stretch = false, place, place
               Sin lectura reciente
             </p>
             <p className="flex min-w-0 items-center gap-1.5">
-              <PlaceIcon aria-hidden="true" className="h-3.5 w-3.5 flex-shrink-0 text-neutral-500" />
+              <span aria-hidden="true" className="flex h-4 w-4 flex-shrink-0 items-center justify-center">
+                <PlaceIcon className="h-3.5 w-3.5 text-neutral-500" />
+              </span>
               <span className="min-w-0">{place}</span>
             </p>
           </div>
