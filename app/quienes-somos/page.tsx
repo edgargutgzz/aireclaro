@@ -147,27 +147,15 @@ export default function QuienesSomos() {
   return (
     <div className="mx-auto max-w-7xl px-6 pb-24 pt-12 lg:px-8 lg:pb-32 lg:pt-20">
       <div>
-        {/* No "Quiénes somos" title column here, so the card spans the full
-            width (user 2026-12-31); the page's h1 stays for screen readers.
-            Bottom padding matches a Section's, before Propósito's hairline. */}
-        <h1 className="sr-only">Quiénes somos</h1>
-        <div className="pb-12 md:pb-16">
-          {/* The before/after photo over a stone-50 tier with the slogan and
-              the lead (2026-12-31, moved here from the homepage's hero,
-              "La foto en Quiénes somos" option 3). The tier's top padding
-              adds back the 12px overlap. */}
-          <div className="flex flex-col">
-            <div className="relative z-10 flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
-              <AirQualitySlider />
-            </div>
-            <div className="-mt-3 flex flex-col gap-4 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-5 pb-6 pt-9 sm:px-6 lg:px-8 lg:pb-8 lg:pt-11">
-              <p className="text-2xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-3xl">
-                Trabajamos por una mejor <span className="text-[#226caf]">calidad del aire.</span>
-              </p>
-              <p className="max-w-[60ch] text-base leading-relaxed text-neutral-700">{LEAD}</p>
-            </div>
-          </div>
+        {/* The before/after photo alone, full width, above the first row
+            (2026-12-31, "La foto en Quiénes somos" option 2; moved here
+            from the homepage's hero). */}
+        <div className="relative mb-12 flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white md:mb-16">
+          <AirQualitySlider />
         </div>
+        <Section title="Quiénes somos" as="h1">
+          <p className="max-w-3xl text-lg leading-relaxed text-neutral-800 md:text-xl">{LEAD}</p>
+        </Section>
 
         <Section title="Propósito">
           <div className="grid gap-10 md:grid-cols-2">
