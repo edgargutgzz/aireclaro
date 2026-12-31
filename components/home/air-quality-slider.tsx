@@ -147,7 +147,7 @@ export default function AirQualitySlider() {
       aria-valuenow={cleanPercent}
       aria-valuetext={`${cleanPercent}% aire limpio, ${100 - cleanPercent}% aire contaminado`}
       onKeyDown={handleKeyDown}
-      className="group relative h-[320px] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden focus-visible:outline-none md:h-[440px] lg:h-[480px]"
+      className="group relative h-[320px] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden focus-visible:outline-none md:h-[440px] lg:h-auto lg:min-h-[360px] lg:flex-1"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
