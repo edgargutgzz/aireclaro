@@ -25,7 +25,9 @@ export default async function DiasCard() {
   return (
     <div className="group relative flex flex-col rounded-2xl has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-stone-900/15">
       <div className="rounded-2xl border border-stone-200 bg-white p-6 transition-shadow group-hover:shadow-md">
-        {/* The finding reads first, "93 días sobre la norma de salud", then
+        {/* The finding reads first, "93 días sobre la norma de salud" (the
+            phrase 16px regular like the publication titles, "que encaje con
+            home" option 2), then
             a line of context (user 2026-12-31, "la cifra primero" option 5).
             The phrase is the card's link, stretched over it, to the chart on
             /datos. */}
@@ -34,7 +36,7 @@ export default async function DiasCard() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="text-[39px] font-extrabold leading-none tracking-tight sm:text-[56px]" style={{ color: COLOR_INSALUBRE }}>{total}</span>
-          <Link href="/datos#dias-sobre-la-norma" className="text-balance text-xl font-semibold leading-snug tracking-tight text-neutral-900 sm:text-2xl focus-visible:outline-none after:absolute after:inset-0 after:z-20 after:content-['']">
+          <Link href="/datos#dias-sobre-la-norma" className="text-base leading-snug text-neutral-800 focus-visible:outline-none after:absolute after:inset-0 after:z-20 after:content-['']">
             días sobre la norma de salud
           </Link>
         </p>
