@@ -111,6 +111,9 @@ export default async function Home() {
                 <PublicacionApilada key={p.slug} publicacion={p} />
               ))}
             </div>
+            {/* This year's days over the norm, opening /datos (2026-12-30),
+                between the publications and the hero (2026-12-31). */}
+            <DiasCard />
             {/* The hero: the photo in its own rounded card, overlapping the
                 stone-50 text card tucked under it, the same stacking as the
                 air card's level and advice (user 2026-12-29). The text
@@ -132,8 +135,6 @@ export default async function Home() {
                 </p>
               </div>
             </div>
-            {/* This year's days over the norm, opening /datos (2026-12-30). */}
-            <DiasCard />
           </div>
         </div>
       </div>
