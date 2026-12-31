@@ -81,9 +81,12 @@ export default function Datos() {
         <Suspense fallback={<div className="mb-6 h-[82px] rounded-2xl border border-stone-200 bg-white" />}>
           <ActualizacionMensual />
         </Suspense>
-        <Suspense fallback={<DiasInsalubresSkeleton />}>
-          <DiasInsalubres />
-        </Suspense>
+        {/* #dias-sobre-la-norma: the homepage card links here. */}
+        <div id="dias-sobre-la-norma" className="scroll-mt-6">
+          <Suspense fallback={<DiasInsalubresSkeleton />}>
+            <DiasInsalubres />
+          </Suspense>
+        </div>
         <div className="mt-16">
           <Suspense fallback={<CoberturaEstacionesSkeleton />}>
             <CoberturaEstaciones />
