@@ -35,7 +35,7 @@ export default async function DiasCard() {
             días sobre la norma de salud
           </Link>
         </p>
-        <p className="mt-2 text-balance text-sm text-neutral-500">PM2.5 · en {year}, hasta el último mes con datos</p>
+        <p className="mt-2 text-balance text-sm text-neutral-500">PM2.5 · {year}</p>
         {/* A calendar (2026-12-31, "Más versiones" option 5): one square
             per day, a column per month, two squares wide. Each month's days
             are counted, not dated: over the norm first, then within it,
