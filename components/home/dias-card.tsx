@@ -19,7 +19,7 @@ export default async function DiasCard() {
   const data = (await fetchChartData()).pm25;
   if (data.length === 0) return null;
   const year = Math.max(...data.map((d) => d.ano));
-  const { total, totalDays } = summarizeYear(data, year);
+  const { total } = summarizeYear(data, year);
   const byMonth = new Map(data.filter((d) => d.ano === year).map((d) => [d.mesNumero, d]));
 
   return (
@@ -36,7 +36,6 @@ export default async function DiasCard() {
         </p>
         <p className="mt-4 text-[39px] font-extrabold leading-none tracking-tight sm:text-[56px]">
           <span style={{ color: COLOR_INSALUBRE }}>{total}</span>
-          <span className="ml-2 text-base font-normal tracking-normal text-neutral-500">de {totalDays} días</span>
         </p>
         {/* A calendar (2026-12-31, "Más versiones" option 5): one square
             per day, a column per month, two squares wide. Each month's days
