@@ -29,13 +29,17 @@ export default async function DiasCard() {
             a line of context (user 2026-12-31, "la cifra primero" option 5).
             The phrase is the card's link, stretched over it, to the chart on
             /datos. */}
+        {/* "PM2.5 · year" sits top right from sm, under the phrase on a
+            phone (user 2026-12-31, to use the space). */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="text-[39px] font-extrabold leading-none tracking-tight sm:text-[56px]" style={{ color: COLOR_INSALUBRE }}>{total}</span>
           <Link href="/datos#dias-sobre-la-norma" className="text-balance text-xl font-semibold leading-snug tracking-tight text-neutral-900 sm:text-2xl focus-visible:outline-none after:absolute after:inset-0 after:z-20 after:content-['']">
             días sobre la norma de salud
           </Link>
         </p>
-        <p className="mt-2 text-balance text-sm text-neutral-500">PM2.5 · {year}</p>
+        <p className="shrink-0 text-sm text-neutral-500 sm:pt-1">PM2.5 · {year}</p>
+        </div>
         {/* A calendar (2026-12-31, "Más versiones" option 5): one square
             per day, a column per month, two squares wide. Each month's days
             are counted, not dated: over the norm first, then within it,
