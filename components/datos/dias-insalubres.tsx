@@ -12,7 +12,9 @@ import DiasInsalubresShare from "@/components/datos/dias-insalubres-share";
 // small precomputed result, it never touches sima_promedios_diarios (the
 // ~15k-row view the calculation is actually derived from) itself. See
 // lib/dias-insalubres-aggregate.ts for the calculation and why it moved.
-const fetchChartData = cachedDatos(
+// Exported for the homepage card (components/home/dias-card.tsx), the same
+// cached read.
+export const fetchChartData = cachedDatos(
   () => fetchDiasInsalubresMensual(createPublicClient()),
   "dias-insalubres",
 );
