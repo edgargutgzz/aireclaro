@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/json-ld";
 import { OG_BASE, SITE_DESCRIPTION, SITE_NAME, sectionCard } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
-import AirQualitySlider from "@/components/home/air-quality-slider";
 import AirNowCard from "@/components/home/air-now-card";
 import ReelCard from "@/components/home/reel-card";
 import DiasCard from "@/components/home/dias-card";
@@ -92,6 +91,7 @@ export default async function Home() {
     <div className="flex min-h-below-header flex-col">
       <JsonLd data={websiteSchema} />
       <LiveRefresh />
+      <h1 className="sr-only">Trabajamos por una mejor calidad del aire.</h1>
       <div className="mx-auto w-full max-w-7xl px-6 pb-16 pt-8 lg:px-8">
         <div className={`grid grid-cols-1 gap-6 lg:items-stretch lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
           {/* The air card's section is h-full; the wrapper div keeps it at
@@ -114,27 +114,10 @@ export default async function Home() {
             {/* This year's days over the norm, opening /datos (2026-12-30),
                 between the publications and the hero (2026-12-31). */}
             <DiasCard />
-            {/* The hero: the photo in its own rounded card, overlapping the
-                stone-50 text card tucked under it, the same stacking as the
-                air card's level and advice (user 2026-12-29). The text
-                card's top padding adds back the 12px overlap. The paragraph
-                is measured in ch. */}
-            <div className="flex flex-col">
-              <div className="relative z-10 flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
-                <AirQualitySlider />
-              </div>
-              <div className="-mt-3 flex flex-col gap-5 rounded-b-2xl border border-t-0 border-stone-200 bg-stone-50 px-5 pb-6 pt-9 sm:gap-4 sm:px-6 sm:pb-6 sm:pt-9 lg:px-8 lg:pb-8 lg:pt-11">
-                <h1 className="text-2xl font-extrabold leading-[1.1] tracking-tight text-neutral-900 md:text-3xl">
-                  Trabajamos por una mejor{" "}
-                  <span className="text-[#226caf]">calidad del aire.</span>
-                </h1>
-                <p className="max-w-[60ch] text-base leading-relaxed text-neutral-700">
-                  Somos una organización de la sociedad civil dedicada a generar
-                  esfuerzos colaborativos y fundamento técnico para mejorar la calidad
-                  del aire en la Zona Metropolitana de Monterrey.
-                </p>
-              </div>
-            </div>
+            {/* The hero (the before/after photo and "Trabajamos por una
+                mejor calidad del aire.") is hidden since 2026-12-31; restore
+                it from git (before this commit). The page keeps its h1 for
+                screen readers and search. */}
           </div>
         </div>
       </div>
