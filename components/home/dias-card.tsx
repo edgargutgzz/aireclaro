@@ -10,8 +10,8 @@ import {
 } from "@/lib/datos-colors";
 
 // The homepage's card for /datos's first chart (2026-12-30, "Días sobre la
-// norma en home" option 3): this year's PM2.5 total as the number, a small
-// bar per month (over the norm, within it, no data; the /datos colours),
+// norma en home" option 3): this year's PM2.5 total as the number, a day
+// calendar by month (over the norm, within it, no data; the /datos colours),
 // and one sentence saying what's counted. The metro count, the same as
 // /datos (a day counts if any station is over). The whole card opens
 // /datos. Stacked like the other home cards: white over a stone-50 tier.
@@ -35,24 +35,34 @@ export default async function DiasCard() {
           <span style={{ color: COLOR_INSALUBRE }}>{total}</span>
           <span className="ml-2 text-base font-normal tracking-normal text-neutral-500">de {totalDays} días con datos</span>
         </p>
-        {/* Each month's bar is its share of days (over, within, no data);
-            months still to come stay blank. */}
-        <div aria-hidden="true" className="mt-6 flex h-[120px] items-end gap-1.5">
+        {/* A calendar (2026-12-31, "Más versiones" option 5): one square
+            per day, a column per month, two squares wide. Each month's days
+            are counted, not dated: over the norm first, then within it,
+            then no data; months still to come stay blank. */}
+        <div aria-hidden="true" className="mt-6 flex gap-1.5">
           {MONTHS_ES.map((mes, i) => {
             const row = byMonth.get(i + 1);
             const days = new Date(Date.UTC(year, i + 1, 0)).getUTCDate();
             return (
-              <div key={mes} className="flex h-full flex-1 flex-col items-center gap-1.5">
-                <div className="flex w-full flex-1 flex-col overflow-hidden rounded-[3px]">
-                  {row ? (
-                    <>
-                      <div style={{ flex: Math.max(0, days - row.diasTotales), backgroundColor: COLOR_INSUFICIENTE }} />
-                      <div style={{ flex: row.diasTotales - row.diasInsalubres, backgroundColor: COLOR_SALUDABLE, opacity: COLOR_SALUDABLE_FILL_OPACITY }} />
-                      <div style={{ flex: row.diasInsalubres, backgroundColor: COLOR_INSALUBRE, opacity: COLOR_INSALUBRE_FILL_OPACITY }} />
-                    </>
-                  ) : (
-                    <div className="flex-1 bg-stone-100" />
-                  )}
+              // Columns stretch to the longest month, so the month letters
+              // share one line whatever the month's length.
+              <div key={mes} className="flex flex-1 flex-col items-center justify-between gap-1.5">
+                <div className="grid w-full grid-cols-2 gap-[2px]">
+                  {Array.from({ length: days }, (_, k) => (
+                    <span
+                      key={k}
+                      className="aspect-square rounded-[1px]"
+                      style={
+                        !row
+                          ? { backgroundColor: "#f5f5f4" }
+                          : k < row.diasInsalubres
+                            ? { backgroundColor: COLOR_INSALUBRE, opacity: COLOR_INSALUBRE_FILL_OPACITY }
+                            : k < row.diasTotales
+                              ? { backgroundColor: COLOR_SALUDABLE, opacity: COLOR_SALUDABLE_FILL_OPACITY }
+                              : { backgroundColor: COLOR_INSUFICIENTE }
+                      }
+                    />
+                  ))}
                 </div>
                 <span className="text-xs leading-none text-neutral-500">{mes.slice(0, 1)}</span>
               </div>
