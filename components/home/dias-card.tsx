@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { fetchChartData } from "@/components/datos/dias-insalubres";
 import { MONTHS_ES, summarizeYear } from "@/lib/dias-insalubres-aggregate";
 import {
@@ -29,7 +28,11 @@ export default async function DiasCard() {
         <p className="text-xs font-semibold uppercase leading-none tracking-wide text-neutral-500">
           {/* On a narrow phone it wraps before "PM2.5", never leaving the
               year alone. */}
-          Días sobre la norma de salud · <span className="whitespace-nowrap">PM2.5 · {year}</span>
+          {/* The label is the card's link, stretched over it, to the chart
+              on /datos (no visible "Ver la gráfica" line, user 2026-12-31). */}
+          <Link href="/datos#dias-sobre-la-norma" className="focus-visible:outline-none after:absolute after:inset-0 after:z-20 after:content-['']">
+            Días sobre la norma de salud · <span className="whitespace-nowrap">PM2.5 · {year}</span>
+          </Link>
         </p>
         <p className="mt-4 text-[39px] font-extrabold leading-none tracking-tight sm:text-[56px]">
           <span style={{ color: COLOR_INSALUBRE }}>{total}</span>
@@ -74,18 +77,6 @@ export default async function DiasCard() {
             );
           })}
         </div>
-        {/* Says where the click goes (2026-12-31): this chart on /datos,
-            not the page in general. Stretched over the whole card; the
-            /proyectos links' arrow style. */}
-        <p className="mt-5">
-          <Link
-            href="/datos#dias-sobre-la-norma"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-800 underline-offset-4 focus-visible:outline-none group-hover:underline after:absolute after:inset-0 after:z-20 after:content-['']"
-          >
-            Ver la gráfica completa en Datos
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-          </Link>
-        </p>
       </div>
     </div>
   );
