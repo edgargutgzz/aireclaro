@@ -67,7 +67,12 @@ export default async function DiasCard() {
                     />
                   ))}
                 </div>
-                <span className="text-xs leading-none text-neutral-500">{mes.slice(0, 1)}</span>
+                {/* Three letters from sm; a phone's column (about 21px) only fits
+                    the initial (2026-12-31, "Ene" overflowed it). */}
+                <span className="text-xs leading-none text-neutral-500">
+                  <span className="sm:hidden">{mes.slice(0, 1)}</span>
+                  <span className="hidden sm:inline">{mes}</span>
+                </span>
               </div>
             );
           })}
