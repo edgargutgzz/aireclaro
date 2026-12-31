@@ -147,7 +147,11 @@ export default function QuienesSomos() {
   return (
     <div className="mx-auto max-w-7xl px-6 pb-24 pt-12 lg:px-8 lg:pb-32 lg:pt-20">
       <div>
-        <Section title="Quiénes somos" as="h1">
+        {/* No "Quiénes somos" title column here, so the card spans the full
+            width (user 2026-12-31); the page's h1 stays for screen readers.
+            Bottom padding matches a Section's, before Propósito's hairline. */}
+        <h1 className="sr-only">Quiénes somos</h1>
+        <div className="pb-12 md:pb-16">
           {/* The before/after photo over a stone-50 tier with the slogan and
               the lead (2026-12-31, moved here from the homepage's hero,
               "La foto en Quiénes somos" option 3). The tier's top padding
@@ -163,7 +167,7 @@ export default function QuienesSomos() {
               <p className="max-w-[60ch] text-base leading-relaxed text-neutral-700">{LEAD}</p>
             </div>
           </div>
-        </Section>
+        </div>
 
         <Section title="Propósito">
           <div className="grid gap-10 md:grid-cols-2">
