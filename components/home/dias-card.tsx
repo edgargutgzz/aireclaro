@@ -49,7 +49,7 @@ export default async function DiasCard() {
             return (
               // Columns stretch to the longest month, so the month letters
               // share one line whatever the month's length.
-              <div key={mes} className="flex flex-1 flex-col items-center justify-between gap-1.5">
+              <div key={mes} className="flex flex-1 flex-col items-center justify-between gap-3">
                 <div className="grid w-full grid-cols-2 gap-[2px]">
                   {Array.from({ length: days }, (_, k) => (
                     <span
