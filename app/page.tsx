@@ -86,13 +86,13 @@ export default async function Home() {
     // Two columns from lg (2026-12-28): the air card with the latest Reel
     // under it (5 of 12 columns), the hero on the right with the two newest
     // publications under it (desktop only). Stacked on a phone: air, Reel, hero.
-    // 32px under the navbar and twice that, 64px, before the footer, on
-    // every screen (user 2026-12-30; other pages use pb-24 lg:pb-32).
+    // 32px under the navbar and four times that, 128px, before the footer,
+    // on every screen (user 2026-12-31; other pages use pb-24 lg:pb-32).
     <div className="flex min-h-below-header flex-col">
       <JsonLd data={websiteSchema} />
       <LiveRefresh />
       <h1 className="sr-only">Trabajamos por una mejor calidad del aire.</h1>
-      <div className="mx-auto w-full max-w-7xl px-6 pb-16 pt-8 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-6 pb-32 pt-8 lg:px-8">
         <div className={`grid grid-cols-1 gap-6 lg:items-stretch lg:gap-8 ${hasAir ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
           {/* The air card's section is h-full; the wrapper div keeps it at
               its own height so it doesn't squeeze the Reel. */}
